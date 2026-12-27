@@ -29,9 +29,18 @@ MODEL = os.path.join(KOK, "model", "model.onnx")
 SINIFLAR = ["fare", "saat", "kalem", "diger"]
 
 
+def cevir(kare, aci, oran):
+    """Kareyi ortasından döndürür ve büyütür/küçültür (kamera yukarıdan baktığı için her açı olasıdır)"""
+    y, g = kare.shape[:2]
+    m = cv2.getRotationMatrix2D((g / 2, y / 2), aci, oran)
+    return cv2.warpAffine(kare, m, (g, y), borderMode=cv2.BORDER_REFLECT)
+
+
 def cogalt(kare):
-    """Eğitim fotoğrafından dört örnek: kendisi, aynadaki hali, daha karanlığı, daha aydınlığı"""
-    return [kare, cv2.flip(kare, 1), cv2.convertScaleAbs(kare, alpha=0.65), cv2.convertScaleAbs(kare, alpha=1.35)]
+    """Eğitim fotoğrafından 11 örnek: kendisi, aynadaki hali, koyusu, açığı, 7 döndürülmüş/ölçeklenmiş hali"""
+    return [kare, cv2.flip(kare, 1), cv2.convertScaleAbs(kare, alpha=0.65), cv2.convertScaleAbs(kare, alpha=1.35)] + [
+        cevir(kare, aci, oran) for aci, oran in
+        ((90, 1), (180, 1), (270, 1), (0, 0.75), (0, 1.25), (45, 0.8), (135, 1.1))]
 
 
 def fotograflar(turlar):
@@ -78,8 +87,9 @@ def main():
         raise SystemExit("[SORUN] Aynı tur hem eğitimde hem testte olamaz.")
 
     oturum = ozellik_oturumu()
-    x, y = [], []
+    x, y, n = [], [], 0
     for s, kare in fotograflar(a.egitim):
+        n += 1
         for k in cogalt(kare):
             x.append(oturum.run(None, {"input": on_isle(k)})[0][0])
             y.append(SINIFLAR.index(s["sinif"]))
@@ -87,7 +97,7 @@ def main():
         raise SystemExit("[SORUN] Eğitim turlarında her sınıftan fotoğraf yok.")
     siniflandirici = LogisticRegression(max_iter=2000).fit(np.array(x), y)
     model_yaz(siniflandirici)
-    print(f"Eğitim: tur {a.egitim}, {len(y) // 4} fotoğraf (çoğaltılmış {len(y)}). Yazıldı: model/model.onnx")
+    print(f"Eğitim: tur {a.egitim}, {n} fotoğraf (çoğaltılmış {len(y)}). Yazıldı: model/model.onnx")
 
     if not a.test:
         return
