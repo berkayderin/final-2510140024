@@ -1,0 +1,8 @@
+# Kamera denemesi ve çalışırken büyüyen günlük
+deneme.jpg
+yz.log*
+
+# Python / macOS
+__pycache__/
+.venv/
+.DS_Store

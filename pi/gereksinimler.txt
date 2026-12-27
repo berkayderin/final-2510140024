@@ -1,0 +1,6 @@
+numpy
+onnxruntime
+opencv-python-headless
+pyserial
+scikit-learn
+skl2onnx
