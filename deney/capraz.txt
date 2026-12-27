@@ -1,0 +1,35 @@
+Turlar arası çapraz doğrulama
+  test turu 1: 73/80
+  test turu 2: 80/80
+  test turu 3: 79/80
+  test turu 4: 79/80
+Doğruluk: 0.972 (311/320)
+
+              precision    recall  f1-score   support
+
+        fare      0.987     0.975     0.981        80
+        saat      0.940     0.975     0.957        80
+       kalem      1.000     1.000     1.000        80
+       diger      0.962     0.938     0.949        80
+
+    accuracy                          0.972       320
+   macro avg      0.972     0.972     0.972       320
+weighted avg      0.972     0.972     0.972       320
+
+Karışıklık matrisi (satır gerçek, sütun tahmin):
+           fare   saat  kalem  diger
+   fare      78      0      0      2
+   saat       1     78      0      1
+  kalem       0      0     80      0
+  diger       0      5      0     75
+
+Yanlış tahminler:
+fare/t1_16.jpg: diger dedi (0.99)
+fare/t1_17.jpg: diger dedi (1.00)
+diger/t1_11.jpg: saat dedi (0.63)
+diger/t1_12.jpg: saat dedi (0.62)
+diger/t1_13.jpg: saat dedi (0.96)
+diger/t1_14.jpg: saat dedi (0.88)
+diger/t1_15.jpg: saat dedi (0.96)
+saat/t3_10.jpg: diger dedi (0.44)
+saat/t4_16.jpg: fare dedi (0.65)

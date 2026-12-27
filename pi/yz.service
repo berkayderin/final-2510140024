@@ -1,0 +1,15 @@
+# /etc/systemd/system/yz.service  (kur.sh kopyalar)
+[Unit]
+Description=Kamera ile nesne tanima (Final, F2)
+After=multi-user.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/final-2510140024/pi
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/yz/bin/python cikarim.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

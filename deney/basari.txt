@@ -1,0 +1,23 @@
+Eğitim turları: [1, 2, 3]   Test turları: [4]
+Doğruluk: 0.988 (79/80)
+
+              precision    recall  f1-score   support
+
+        fare      0.952     1.000     0.976        20
+        saat      1.000     0.950     0.974        20
+       kalem      1.000     1.000     1.000        20
+       diger      1.000     1.000     1.000        20
+
+    accuracy                          0.988        80
+   macro avg      0.988     0.988     0.987        80
+weighted avg      0.988     0.988     0.987        80
+
+Karışıklık matrisi (satır gerçek, sütun tahmin):
+           fare   saat  kalem  diger
+   fare      20      0      0      0
+   saat       1     19      0      0
+  kalem       0      0     20      0
+  diger       0      0      0     20
+
+Yanlış tahminler:
+saat/t4_16.jpg: fare dedi (0.65)
