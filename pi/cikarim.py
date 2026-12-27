@@ -1,8 +1,10 @@
 """
 Canlı sistem: kamera -> MobileNetV2 -> karar -> ESP32'deki LED.
 
-Karar kuralı: hedef sınıf art arda N karede eşiğin üzerinde görülürse LED yanar,
-art arda N karede görülmezse söner. Tek bir yanlış kare LED'i değiştiremez.
+Karar kuralı (titremeye karşı iki eşik, histerezis):
+  yanma  : hedefin olasılığı art arda 3 karede en az 0,80
+  sönme  : hedefin olasılığı art arda 8 karede (yaklaşık 0,6 s) 0,50'nin altında
+Olasılık iki eşiğin arasında gezinirken LED son durumunu korur.
 
 Kullanım:  python cikarim.py                    # servis de bunu çalıştırır
            python cikarim.py --yayin --ayrinti  # http://rpi.local:8080 ve her tahmin
@@ -29,24 +31,25 @@ log = logging.getLogger("yz")
 
 
 class Karar:
-    def __init__(self, esik: float, n: int):
-        self.esik, self.n = esik, n
+    def __init__(self, esik_yan: float, kare_yan: int, esik_son: float, kare_son: int):
+        self.yan, self.son = (esik_yan, kare_yan), (esik_son, kare_son)
         self.sifirla()
 
     def sifirla(self):
         self.var, self.sayac = False, 0
 
-    def ekle(self, hedef_olasiligi: float) -> bool:
-        """Sayaç, şu anki karara aykırı art arda kareleri sayar; N'e ulaşınca karar değişir"""
-        gorundu = hedef_olasiligi >= self.esik
-        self.sayac = self.sayac + 1 if gorundu != self.var else 0
-        if self.sayac >= self.n:
-            self.var, self.sayac = gorundu, 0
+    def ekle(self, p: float) -> bool:
+        """Kararı değiştirecek art arda kareleri sayar; yeterince birikince karar değişir"""
+        esik, gereken = self.son if self.var else self.yan
+        aykiri = p < esik if self.var else p >= esik
+        self.sayac = self.sayac + 1 if aykiri else 0
+        if self.sayac >= gereken:
+            self.var, self.sayac = not self.var, 0
         return self.var
 
 
 def calis(a, oturum, etiketler, yayin):
-    hedef, karar = etiketler.index(a.hedef), Karar(a.esik, a.kare)
+    hedef, karar = etiketler.index(a.hedef), Karar(a.esik, a.kare, a.esik_son, a.kare_son)
     esp, kamera = Esp32(a.port, log), SonKare(a.kamera, log)
     sira, onceki, kare_var, sureler, ozet = 0, None, None, [], time.monotonic()
     try:
@@ -91,21 +94,25 @@ def calis(a, oturum, etiketler, yayin):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hedef", default="fare", help="LED'i yakacak sınıf")
-    ap.add_argument("--esik", type=float, default=0.80, help="hedefin en az olasılığı")
-    ap.add_argument("--kare", type=int, default=3, help="kararın değişmesi için art arda kare sayısı")
+    ap.add_argument("--esik", type=float, default=0.80, help="yanma: hedefin en az olasılığı")
+    ap.add_argument("--kare", type=int, default=3, help="yanma: art arda kare sayısı")
+    ap.add_argument("--esik-son", type=float, default=0.50, help="sönme: olasılık bunun altına inmeli")
+    ap.add_argument("--kare-son", type=int, default=8, help="sönme: art arda kare sayısı")
     ap.add_argument("--is-parcacigi", type=int, default=4)
     ap.add_argument("--port", default="/dev/serial0")
     ap.add_argument("--kamera", default="0", help="kamera numarası veya video dosyası")
     ap.add_argument("--model", default=os.path.join(KOK, "model", "model.onnx"))
     ap.add_argument("--gunluk", default=os.path.join(KOK, "yz.log"))
     ap.add_argument("--yayin", action="store_true", help="görüntüyü tarayıcıda göster")
-    ap.add_argument("--ayrinti", action="store_true", help="her tahmini yaz")
+    ap.add_argument("--ayrinti", action="store_true", help="her karenin olasılıklarını günlük dosyasına yaz")
     a = ap.parse_args()
 
+    ekran = logging.StreamHandler(sys.stdout)
+    ekran.setLevel(logging.INFO)
     dosya = logging.handlers.RotatingFileHandler(a.gunluk, maxBytes=1_000_000, backupCount=2, encoding="utf-8")
     logging.basicConfig(level=logging.DEBUG if a.ayrinti else logging.INFO,
                         format="%(asctime)s %(levelname)s %(message)s",
-                        handlers=[dosya, logging.StreamHandler(sys.stdout)])
+                        handlers=[dosya, ekran])
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))     # systemctl stop: LED söner, çıkış kodu 0
 
     with open(os.path.join(os.path.dirname(a.model), "etiketler.json"), encoding="utf-8") as f:
@@ -118,7 +125,8 @@ def main():
     if a.yayin:
         from yayin import Yayin
         yayin = Yayin()
-    log.info("başladı: hedef=%s, eşik=%.2f, art arda %d kare, %d iş parçacığı", a.hedef, a.esik, a.kare, a.is_parcacigi)
+    log.info("başladı: hedef=%s, yanma %.2f x %d kare, sönme %.2f x %d kare, %d iş parçacığı",
+             a.hedef, a.esik, a.kare, a.esik_son, a.kare_son, a.is_parcacigi)
     try:
         calis(a, oturum, etiketler, yayin)
     except (KeyboardInterrupt, SystemExit):
