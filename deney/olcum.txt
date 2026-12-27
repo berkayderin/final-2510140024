@@ -1,0 +1,21 @@
+tarih    : 2026-12-27 18:56
+kart     : Raspberry Pi 4 Model B Rev 1.2
+bellek   : MemTotal:        3886840 kB
+sistem   : Debian GNU/Linux 13 (trixie) | çekirdek 6.18.50+rpt-rpi-v8
+python   : 3.13.5 | onnxruntime 1.32.0 | numpy 2.5.5 | opencv 5.1.0
+servis yz: inactive
+
+Ön işleme: medyan 10.5 ms, p95 10.6 ms
+
+1) Çıkarım süresi, 224x224, 100 tekrar
+iş parç. | medyan |   p95 | en büyük | kare/s | çekirdek | sıcaklık         | throttled
+       1 |  117.9 | 118.3 |    118.6 |    8.5 |      1.0 | 53.5'C -> 55.5'C | 0xe0000
+       2 |   68.2 |  68.5 |     69.4 |   14.7 |      2.0 | 55.0'C -> 57.9'C | 0xe0000
+       4 |   50.1 |  50.4 |     51.8 |   20.0 |      4.0 | 59.9'C -> 62.8'C | 0xe0000
+
+2) Ödünleşim: giriş boyutu, 4 iş parçacığı, doğruluk 80 test fotoğrafında (tur 4)
+  boyut  | medyan |   p95 | kare/s | doğruluk
+ 128x128 |   16.3 |  17.0 |   61.4 | 0.975 (78/80)
+ 160x160 |   26.0 |  26.2 |   38.5 | 0.975 (78/80)
+ 192x192 |   36.2 |  36.4 |   27.6 | 0.988 (79/80)
+ 224x224 |   50.1 |  50.3 |   20.0 | 0.988 (79/80)
