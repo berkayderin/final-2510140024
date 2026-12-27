@@ -2,6 +2,8 @@
 USB kamera (UVC) erişimi, OpenCV ile. Kaynak bir kamera numarası (0 -> /dev/video0)
 veya deneme için bir video dosyası olabilir.
 """
+import time
+
 import cv2
 
 EN, BOY = 640, 480
@@ -29,6 +31,11 @@ class Kamera:
     def oku(self):
         """Bir kare: (yükseklik, genişlik, 3), OpenCV sırasıyla B, G, R"""
         tamam, kare = self.cap.read()
+        if not self.canli:                       # deneme videosu: 30 kare/s, bitince başa döner
+            time.sleep(1 / 30)
+            if not tamam:
+                self.cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                tamam, kare = self.cap.read()
         if not tamam or kare is None:
             raise KameraHatasi("kare okunamadı")
         return kare
