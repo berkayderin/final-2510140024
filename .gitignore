@@ -6,3 +6,8 @@ yz.log*
 __pycache__/
 .venv/
 .DS_Store
+
+# Tepki süresi videoları (büyük dosya)
+*.mov
+*.MOV
+*.mp4

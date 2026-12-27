@@ -1,0 +1,57 @@
+2026-12-27 18:57:54,087 INFO başladı: hedef=fare, yanma 0.80 x 3 kare, sönme 0.50 x 8 kare, 4 iş parçacığı
+2026-12-27 18:57:55,042 INFO kamera açıldı: 0
+2026-12-27 18:57:55,078 INFO seri port açıldı: /dev/serial0
+2026-12-27 18:57:55,079 INFO kareler geliyor
+2026-12-27 18:57:55,151 INFO görülen: diger (0.56)
+2026-12-27 18:57:55,152 INFO ESP32 bağlı, LED 0 gönderiliyor
+2026-12-27 18:57:55,221 INFO ACK geldi, 68.0 ms
+2026-12-27 18:58:28,399 INFO durduruldu
+2026-12-27 18:58:42,271 INFO başladı: hedef=fare, yanma 0.80 x 3 kare, sönme 0.50 x 8 kare, 4 iş parçacığı
+2026-12-27 18:58:43,546 INFO kamera açıldı: 0
+2026-12-27 18:58:43,587 INFO seri port açıldı: /dev/serial0
+2026-12-27 18:58:43,587 INFO kareler geliyor
+2026-12-27 18:58:43,685 INFO görülen: diger (0.60)
+2026-12-27 18:58:43,685 INFO ESP32 bağlı, LED 0 gönderiliyor
+2026-12-27 18:58:43,749 INFO ACK geldi, 63.6 ms
+2026-12-27 18:59:57,565 INFO hız: 14.5 kare/s, işleme ortanca 61.9 ms, en çok 266.4 ms
+2026-12-27 19:00:02,917 INFO görülen: fare (1.00)
+2026-12-27 19:00:03,056 INFO LED 1 gönderildi, işleme 68.7 ms
+2026-12-27 19:00:03,124 INFO ACK geldi, 67.8 ms
+2026-12-27 19:00:05,344 INFO görülen: diger (0.98)
+2026-12-27 19:00:05,814 INFO LED 0 gönderildi, işleme 77.0 ms
+2026-12-27 19:00:05,884 INFO ACK geldi, 69.4 ms
+2026-12-27 19:00:07,350 INFO görülen: saat (0.84)
+2026-12-27 19:00:07,641 INFO görülen: diger (0.74)
+2026-12-27 19:00:08,863 INFO görülen: saat (0.46)
+2026-12-27 19:00:08,938 INFO görülen: diger (0.44)
+2026-12-27 19:00:09,080 INFO görülen: saat (0.92)
+2026-12-27 19:00:09,223 INFO görülen: diger (0.84)
+2026-12-27 19:00:10,013 INFO görülen: saat (0.54)
+2026-12-27 19:00:10,088 INFO görülen: diger (0.88)
+2026-12-27 19:00:11,526 INFO görülen: fare (0.68)
+2026-12-27 19:00:11,599 INFO görülen: diger (0.92)
+2026-12-27 19:00:12,248 INFO görülen: fare (0.70)
+2026-12-27 19:00:12,322 INFO görülen: diger (0.64)
+2026-12-27 19:00:12,464 INFO görülen: fare (0.50)
+2026-12-27 19:00:12,684 INFO LED 1 gönderildi, işleme 74.9 ms
+2026-12-27 19:00:12,756 INFO ACK geldi, 71.1 ms
+2026-12-27 19:00:15,213 INFO görülen: diger (0.59)
+2026-12-27 19:00:15,690 INFO LED 0 gönderildi, işleme 101.2 ms
+2026-12-27 19:00:15,758 INFO ACK geldi, 68.3 ms
+2026-12-27 19:00:25,587 WARNING ESP32'den veri yok (2 s)
+2026-12-27 19:00:28,544 INFO ESP32 yeniden başladı, LED 0 gönderiliyor
+2026-12-27 19:00:28,614 INFO ACK geldi, 69.0 ms
+2026-12-27 19:00:32,957 INFO görülen: fare (0.87)
+2026-12-27 19:00:33,094 INFO LED 1 gönderildi, işleme 106.5 ms
+2026-12-27 19:00:33,167 INFO ACK geldi, 73.4 ms
+2026-12-27 19:00:34,460 INFO görülen: diger (0.99)
+2026-12-27 19:00:34,928 INFO LED 0 gönderildi, işleme 116.9 ms
+2026-12-27 19:00:34,997 INFO ACK geldi, 68.6 ms
+2026-12-27 19:00:35,729 INFO görülen: fare (1.00)
+2026-12-27 19:00:35,862 INFO LED 1 gönderildi, işleme 109.9 ms
+2026-12-27 19:00:35,928 INFO ACK geldi, 66.4 ms
+2026-12-27 19:00:37,397 INFO görülen: diger (1.00)
+2026-12-27 19:00:37,862 INFO LED 0 gönderildi, işleme 108.6 ms
+2026-12-27 19:00:37,930 INFO ACK geldi, 67.8 ms
+2026-12-27 19:00:57,609 INFO hız: 14.3 kare/s, işleme ortanca 89.8 ms, en çok 223.7 ms
+2026-12-27 19:01:57,620 INFO hız: 13.8 kare/s, işleme ortanca 91.1 ms, en çok 192.2 ms
