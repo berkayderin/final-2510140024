@@ -16,6 +16,7 @@ SAYFA = """<!doctype html><meta charset="utf-8"><title>Kamera</title>
 class Yayin:
     def __init__(self, port: int = PORT):
         self.jpeg, self.sira, self.yeni = b"", 0, threading.Condition()
+        self.izleyen = 0                         # açık tarayıcı sayısı
         yayin = self
 
         class Istek(BaseHTTPRequestHandler):
@@ -29,6 +30,7 @@ class Yayin:
                 self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=kare")
                 self.end_headers()
                 son = 0
+                yayin.izleyen += 1
                 try:
                     while True:
                         with yayin.yeni:
@@ -38,6 +40,8 @@ class Yayin:
                         self.wfile.write(veri + b"\r\n")
                 except OSError:                  # tarayıcı sekmesi kapandı
                     pass
+                finally:
+                    yayin.izleyen -= 1
 
             def log_message(self, *_):
                 pass
@@ -48,6 +52,8 @@ class Yayin:
 
     def goster(self, kare, yazi: str = ""):
         """Karenin kopyasına modelin gördüğü kareyi ve yazıyı (Türkçe harfsiz) çizip yayınlar"""
+        if not self.izleyen:
+            return
         kare = kare.copy()
         y, g = kare.shape[:2]
         k = round(min(y, g) * 224 / 256)         # goruntu.on_isle ile aynı kırpma

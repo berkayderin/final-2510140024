@@ -2,9 +2,39 @@
 
 Berkay Derin, 2510140024
 
-Raspberry Pi 4'e takılı USB kameranın görüntüsü, kendi fotoğraflarımla eğitilecek (transfer öğrenme) MobileNetV2 modeliyle sınıflandırılır. Sınıflar: fare (hedef), kol saati, kalem ve diğer. Fare arka arkaya birkaç karede görülünce Pi, ESP32-S3'e `$LED,1` komutunu yollar ve LED yanar.
+Raspberry Pi 4'e takılı USB kameranın görüntüsü, kendi fotoğraflarımla eğittiğim (transfer öğrenme) MobileNetV2 modeliyle sınıflandırılır. Sınıflar: fare (hedef), kol saati, kalem ve diğer. Fare arka arkaya birkaç karede görülünce Pi, ESP32-S3'e `$LED,1` komutunu yollar ve LED yanar.
 
-**Durum:** model hazır, Raspberry Pi ölçümleri yapılıyor. Ölçümler tamamlandıkça bu dosya güncellenecek.
+Ayrıntılı anlatım: [rapor/rapor.pdf](rapor/rapor.pdf)
+
+## Sonuçlar
+
+| Ölçüm | Sonuç |
+|---|---|
+| Doğruluk, eğitimde kullanılmayan 4. tur | 0,988 (79/80) |
+| Doğruluk, turlar arası çapraz doğrulama | 0,972 (311/320) |
+| Çıkarım süresi, 4 iş parçacığı (100 tekrar) | ortanca 50,1 ms, p95 50,4 ms |
+| Uçtan uca tepki, fare görünür → LED yanar (10 tekrar) | ortanca 208 ms, en çok 259 ms |
+
+## Bağlantı
+
+| Nereden | Nereye |
+|---|---|
+| USB kamera, ESP32 USB | Raspberry Pi USB |
+| ESP32 GPIO17 (TX) | Pi pin 10 (RXD) |
+| ESP32 GPIO18 (RX) | Pi pin 8 (TXD) |
+| ESP32 GND | Pi pin 6 (GND) |
+| ESP32 GPIO4 | 330 Ω, LED, GND |
+
+ESP32'nin 5V pini ile Pi'nin 2 ve 4 numaralı pinleri boştur.
+
+## Kurulum (Raspberry Pi)
+
+```bash
+python3 -m venv ~/yz
+cd ~ && git clone https://github.com/berkayderin/final-2510140024
+~/yz/bin/pip install -r final-2510140024/pi/gereksinimler.txt
+cd final-2510140024/pi && ./kur.sh
+```
 
 ## Klasörler
 
@@ -16,19 +46,6 @@ Raspberry Pi 4'e takılı USB kameranın görüntüsü, kendi fotoğraflarımla 
 | `veri/` | Çekilen fotoğraflar ve `kayit_defteri.csv` (4 tur, sınıf başına 80 fotoğraf) |
 | `deney/` | Başarı tabloları ve süre ölçümleri |
 | `rapor/` | Rapor ve sunum |
-
-## Kamera denemesi
-
-Raspberry Pi üzerinde, kamera USB'ye takılıyken:
-
-```bash
-source ~/yz/bin/activate
-pip install opencv-python-headless
-cd ~/final-2510140024/pi
-python kamera_dene.py --sure 60
-```
-
-Program saniyede bir en olası 3 sınıfı yazar.
 
 ## Fotoğraf toplama
 
@@ -74,6 +91,11 @@ Fare art arda 3 karede en az 0,80 olasılıkla görülünce LED yanar. Olasılı
 ```bash
 python olc.py --test 4     # çıkarım süresi ve ödünleşim, deney/ altına yazar
 ./kur.sh                   # açılışta kendiliğinden başlatır
+./kur.sh --yayin           # aynısı; görüntü http://rpi.local:8080 adresinde izlenir
 systemctl status yz
 tail -f ../yz.log
 ```
+
+Tepki süresi ağır çekim videodan `deney/tepki_olc.py` ile hesaplanır. Video büyük olduğu için depoda değildir.
+
+Yeniden başlatma ve kablo çekme denemesinin kaydı: `deney/servis_gunlugu.txt`.

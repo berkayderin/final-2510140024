@@ -1,0 +1,208 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Script=Latin,Language=Turkish]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,Scale=0.88]
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage{graphicx,booktabs,array,amsmath,xurl}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{sekiller/}}
+\addto\captionsturkish{\renewcommand{\figurename}{Şekil}\renewcommand{\tablename}{TABLO}\renewcommand{\abstractname}{Özet}\renewcommand{\refname}{Kaynaklar}}
+\renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
+\newcommand{\kod}[1]{\texttt{#1}}
+\hyphenation{Mobile-Net Rasp-berry trans-fer}
+% Yazı tipinin küçük büyük harflerinde Türkçe i/ı doğru çıkmıyor; başlıklar düz harfle basılır
+\AtBeginDocument{\renewcommand{\scshape}{\upshape}}
+\begin{document}
+\title{Raspberry Pi Üzerinde Kamera ile Nesne Tanıma ve ESP32-S3 ile Eylem Tetikleme}
+\author{\IEEEauthorblockN{Berkay Derin}
+\IEEEauthorblockA{Öğrenci No: 2510140024\\
+İleri Gömülü Sistemler Dersi, Final Projesi (F2)\\
+Burdur Mehmet Akif Ersoy Üniversitesi\\
+\url{https://github.com/berkayderin/final-2510140024}}}
+\maketitle
+
+\begin{abstract}
+Bu çalışmada, bir USB kameranın gördüğü nesneyi Raspberry Pi 4 üzerinde tanıyan ve hedef nesne görüldüğünde ESP32-S3'e bağlı bir LED'i yakan gömülü bir sistem geliştirilmiştir. Sınıflar bilgisayar faresi (hedef), kol saati, kalem ve bunların dışındaki her şeyi temsil eden ``diğer'' sınıfıdır. ImageNet ile eğitilmiş MobileNetV2 ağının yalnızca son katmanı, bu nesnelerin fotoğraflarıyla yeniden eğitilmiş ve model ONNX biçiminde kaydedilmiştir. Dört turda toplam 320 fotoğraf çekilmiş, eğitim ve test tek tek fotoğraflara göre değil turlara göre ayrılmıştır. Model, farklı ışıkta çekilen ve eğitimde kullanılmayan turda 80 fotoğrafın 79'unu (\%98,8), turlar arası çapraz doğrulamada 320 fotoğrafın 311'ini (\%97,2) doğru sınıflandırmıştır. Dört iş parçacığıyla çıkarım süresinin ortancası 50,1~ms, 95. yüzdeliği 50,4~ms'dir. Farenin görünmesinden LED'in yanmasına kadar geçen süre ağır çekim videoyla 10 tekrarda ölçülmüş, ortanca 208~ms, en büyük değer 259~ms bulunmuştur. LED'in titremesi, yanma ve sönme için ayrı eşik ve art arda kare sayısı kullanılarak azaltılmıştır. Sistem açılışta kendiliğinden başlamakta, ESP32 bağlantısı kesilip geri geldiğinde elle müdahale olmadan çalışmayı sürdürmektedir.
+\end{abstract}
+\begin{IEEEkeywords}
+gömülü yapay zekâ, görüntü sınıflandırma, MobileNetV2, transfer öğrenme, ONNX Runtime, Raspberry Pi, ESP32-S3
+\end{IEEEkeywords}
+
+\section{Giriş}
+Bir kameranın gördüğünü yerinde, görüntüyü uzak bir sunucuya göndermeden yorumlayabilmek hem gecikmeyi hem de ağ bağımlılığını azaltır. Bunun karşılığında model, tek kartlı bir bilgisayarın sınırlı işlemcisinde yeterince hızlı çalışmak zorundadır. Bu projenin amacı böyle bir sistemi uçtan uca kurmaktır: kamera görüntüsü Raspberry Pi üzerinde sınıflandırılır, karar bir mikrodenetleyiciye iletilir ve fiziksel bir eylem oluşur.
+
+MobileNetV2 \cite{mobilenet}, derinlik yönünde ayrılabilir evrişimler ve ters artık bloklar kullanarak az işlemle çalışan, mobil cihazlar için tasarlanmış bir ağdır. Ağın hazır ağırlıkları, 1000 sınıflı ImageNet yarışma verisiyle \cite{imagenet} eğitilmiştir. Bir görevde öğrenilenlerin başka bir görevde kullanılması transfer öğrenme olarak adlandırılır \cite{pan}. Yosinski vd. \cite{yosinski}, derin ağların ilk katmanlarında öğrenilen özelliklerin genel olduğunu ve başka görevlere aktarılabildiğini göstermiştir. Bu nedenle az sayıda fotoğrafla sıfırdan bir ağ eğitmek yerine, hazır ağın özellikleri korunup yalnızca son katmanı değiştirilebilir.
+
+Bu çalışmada hazır model doğrudan kullanılmamıştır. Bunun iki nedeni vardır. ImageNet sınıfları arasında dijital kol saati ve tükenmez kalem bulunur, ancak kullanılan akrepli kol saati ile kurşun kalem için birebir sınıf yoktur. Ayrıca hazır model her görüntüyü 1000 sınıftan birine yerleştirir, ``aranan nesnelerin hiçbiri yok'' diyemez. Kendi fotoğraflarıyla eğitilen dört sınıflı model bu iki sorunu da çözmektedir.
+
+\section{Sistem Tasarımı}
+\subsection{Görev dağılımı}
+Şekil~\ref{fig:blok} sistemin bloklarını göstermektedir. Raspberry Pi 4 görüntüyü alır, sınıflandırır ve kararı verir. ESP32-S3 komutu denetler, LED'i sürer ve yaptığı işi onaylar. Böylece işlem gücü isteyen kısım Linux çalışan kartta, donanımı süren kısım mikrodenetleyicide kalır.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.86\textwidth]{blok.png}
+\caption{Sistemin blok şeması. Kesikli çizgi, ESP32'nin komutu uyguladığını bildiren onay satırıdır.}
+\label{fig:blok}
+\end{figure*}
+
+\subsection{Bağlantı ve protokol}
+Bağlantılar Tablo~\ref{tab:baglanti}'de verilmiştir. Kamera Pi'ye USB ile bağlıdır. İki kart UART üzerinden 115200~bit/s hızında, vize projesinde geliştirilen metin protokolüyle konuşur. Her satır \kod{\$GÖVDE*HH} biçimindedir; \kod{HH}, gövdedeki karakterlerin XOR'udur. Checksum'ı tutmayan satır işlenmez. Pi, LED'i yakmak için \kod{\$LED,1*50} gönderir, ESP32 \kod{\$ACK,LED,1} ile yanıt verir. ESP32 yazılımı vize projesindekiyle aynıdır. Bu yazılım saniyede 50 ölçüm satırı da göndermektedir. Ölçümler bu projede kullanılmaz, ancak satırların gelmesi ESP32'nin çalıştığını gösterdiği için bağlantı denetiminde kullanılır.
+
+\begin{table}[t]
+\caption{Bağlantılar}\label{tab:baglanti}\centering
+\begin{tabular}{@{}lll@{}}\toprule
+Nereden & Nereye & Görev\\\midrule
+USB kamera & Pi USB & 640$\times$480 görüntü\\
+ESP32 GPIO17 (TX) & Pi pin 10 (RXD) & ESP32'den Pi'ye\\
+ESP32 GPIO18 (RX) & Pi pin 8 (TXD) & Pi'den ESP32'ye\\
+ESP32 GND & Pi pin 6 (GND) & ortak toprak\\
+ESP32 GPIO4 & 330~$\Omega$, LED, GND & eylem\\
+ESP32 USB & Pi USB & besleme\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pi yazılımı}
+Kamera ayrı bir iş parçacığında okunur ve yalnızca en yeni kare tutulur. Böylece model eski kareleri işlemez, kamera takılıp kalsa bile ana döngü durmaz. Ana döngü her yeni karede ön işleme, çıkarım, karar ve gerekiyorsa komut gönderme adımlarını yürütür.
+
+Karar iki ayrı eşikle verilir (histerezis). LED sönükken fare olasılığı art arda 3 karede en az 0,80 olursa LED yakılır. LED yanıkken olasılık art arda 8 karede 0,50'nin altında kalırsa LED söndürülür. Olasılık iki eşik arasında gezinirken LED son durumunu korur.
+
+Hata durumlarında şu kurallar uygulanır. Kamera 2~s kare vermezse LED söndürülür ve kamera yeniden açılır. ESP32'den 2~s satır gelmezse bağlantı kopmuş sayılır. ESP32 yeniden başlarsa bu, zaman damgasının geriye gitmesinden anlaşılır ve istenen LED durumu yeniden gönderilir. Onay satırı 0,5~s içinde gelmezse komut tekrarlanır. Olaylar zaman damgasıyla bir günlük dosyasına yazılır. Program bir systemd servisi olarak açılışta başlar. Servis, sanal ortamdaki Python'un tam yolunu kullandığı için ortamı ayrıca etkinleştirmek gerekmez.
+
+\section{Veri ve Model}
+\subsection{Veri toplama}
+Fotoğraflar, canlı sistemde kullanılan kamerayla ve aynı çözünürlükte (640$\times$480) çekilmiştir. Toplama programı iki saniyede bir fotoğraf alır, arada nesne elle çevrilir veya kaydırılır. Her turda sınıf başına 20 fotoğraf çekilmiştir. Dört turda toplam 320 fotoğraf, yani sınıf başına 80 fotoğraf vardır (Tablo~\ref{tab:turlar}, Şekil~\ref{fig:ornek}). Her fotoğrafın sınıfı, turu, ışık ve zemin bilgisi kayıt defterindedir.
+
+\begin{table}[t]
+\caption{Çekim turları (her turda $4\times20$ fotoğraf)}\label{tab:turlar}\centering
+\begin{tabular}{@{}clll@{}}\toprule
+Tur & Zemin & Işık & ``Diğer'' sınıfındaki eşyalar\\\midrule
+1 & ahşap & oda ışığı & kağıt, çanta, hafıza kartı\\
+2 & ahşap$^*$ & oda ışığı & hafıza kartı, kablo, telefon\\
+3 & halı & oda ışığı & telefon, hafıza kartı, kablo\\
+4 & ahşap & masa lambası & kutu, hafıza kartı, direnç poşeti\\\bottomrule\addlinespace[3pt]
+\multicolumn{4}{@{}l@{}}{\footnotesize $^*$İlk 3 fare fotoğrafı beyaz kağıt üzerindedir.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.94\columnwidth]{ornekler.pdf}
+\caption{Her sınıf ve turdan birer örnek. Görüntüler modelin gördüğü kareye kırpılmıştır.}
+\label{fig:ornek}
+\end{figure}
+
+``Diğer'' sınıfı boş zemin fotoğraflarını ve farklı eşyaları içerir. Bu sınıf olmadan model boş zemini bile üç nesneden birine benzetmek zorunda kalırdı.
+
+\subsection{Ön işleme}
+Eğitim, test ve canlı çalışma aynı \kod{on\_isle} fonksiyonunu kullanır. Görüntünün kısa kenarı 256 piksele küçültülür, ortasından 224$\times$224 kesilir. OpenCV'nin B,G,R kanal sırası R,G,B'ye çevrilir, değerler 0--1 aralığına alınır ve ImageNet ortalaması ile standart sapmasına göre normalize edilir. Bu adımlar hazır ağın eğitimindekiyle aynıdır.
+
+\subsection{Transfer öğrenme}
+Hazır ağın son katmanından önceki 1280 özellik olduğu gibi kullanılmıştır. Bu özellikler üzerinde scikit-learn \cite{sklearn} ile dört sınıflı lojistik regresyon eğitilmiştir. Bulunan ağırlıklar, 1000 sınıflı son katmanın yerine yazılmıştır. Eğitilen parametre sayısı $1280\times4+4=5124$'tür, geri kalan katmanlara dokunulmamıştır. Sonuç tek bir ONNX dosyasıdır (8,9~MB) ve Pi üzerinde ONNX Runtime \cite{ort} ile çalışır.
+
+Eğitim fotoğraflarının her birinden 11 örnek üretilmiştir: kendisi, aynadaki hâli, koyusu, açığı ve yedi döndürülmüş veya ölçeklenmiş hâli. Kamera nesneye yukarıdan baktığı için nesne her açıda durabilir. Test fotoğrafları çoğaltılmamıştır.
+
+\subsection{Test ayrımı}
+Aynı turda arka arkaya çekilen fotoğraflar birbirine çok benzer. Bunlar rastgele bölünseydi testteki fotoğrafların neredeyse aynısı eğitimde de bulunur, başarı olduğundan yüksek görünürdü. Bu yüzden ayrım tura göre yapılmıştır. Canlı sistemde çalışan model 1, 2 ve 3. turlarla eğitilmiş, ışığı farklı olan 4. turla test edilmiştir. Ayrıca her turun sırayla test olduğu, modelin kalan üç turla eğitildiği çapraz doğrulama yapılmıştır. Böylece her fotoğraf bir kez, onu hiç görmemiş bir modelle test edilmiştir.
+
+\section{Deneyler ve Sonuçlar}
+\subsection{Model başarısı}
+Çalışan model 4. turda 80 fotoğrafın 79'unu doğru sınıflandırmıştır (0,988). Tek hatada, elde tutulan saat 0,65 olasılıkla fare sanılmıştır. Bu değer 0,80 eşiğinin altında kaldığı için LED'i yakmazdı. Çapraz doğrulamada 1--4. turların sonuçları sırasıyla 73, 80, 79 ve 79 doğrudur (her biri 80 üzerinden). Toplam doğruluk 0,972'dir. Tablo~\ref{tab:matris} bu 320 tahminin karışıklık matrisini ve sınıf başına ölçütleri vermektedir.
+
+\begin{table}[t]
+\caption{Turlar arası çapraz doğrulama: karışıklık matrisi ve sınıf başına ölçütler (320 fotoğraf)}\label{tab:matris}\centering
+\begin{tabular}{@{}lrrrrccc@{}}\toprule
+ & \multicolumn{4}{c}{Tahmin} & & & \\\cmidrule(lr){2-5}
+Gerçek & fare & saat & kalem & diğer & Precision & Recall & F1\\\midrule
+fare & \textbf{78} & 0 & 0 & 2 & 0,987 & 0,975 & 0,981\\
+saat & 1 & \textbf{78} & 0 & 1 & 0,940 & 0,975 & 0,957\\
+kalem & 0 & 0 & \textbf{80} & 0 & 1,000 & 1,000 & 1,000\\
+diğer & 0 & 5 & 0 & \textbf{75} & 0,962 & 0,938 & 0,949\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Çıkarım süresi}
+Ölçümler Tablo~\ref{tab:kosul}'daki koşullarda, 10 ısınma çalıştırmasından sonra 100 tekrarla yapılmıştır. İlk çalıştırmalar bellek ayırma ve önbellek doldurma nedeniyle yavaş olduğu için istatistiğe katılmamıştır. Tablo~\ref{tab:sure}, iş parçacığı sayısı arttıkça sürenin kısaldığını, ancak kazancın doğrusal olmadığını göstermektedir: dört kat iş parçacığı 2,4 kat hızlanma sağlamıştır. Ön işleme ortanca 10,5~ms sürmektedir.
+
+\begin{table}[t]
+\caption{Çıkarım süresi (224$\times$224, 100 tekrar)}\label{tab:sure}\centering
+\begin{tabular}{@{}ccccc@{}}\toprule
+İş parçacığı & Ortanca (ms) & p95 (ms) & En büyük (ms) & Kare/s\\\midrule
+1 & 117,9 & 118,3 & 118,6 & 8,5\\
+2 & 68,2 & 68,5 & 69,4 & 14,7\\
+4 & 50,1 & 50,4 & 51,8 & 20,0\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Ölçüm koşulları}\label{tab:kosul}\centering
+\begin{tabular}{@{}ll@{}}\toprule
+Kart, bellek & Raspberry Pi 4 Model B Rev 1.2, 4~GB\\
+İşletim sistemi & Debian 13 (trixie), çekirdek 6.18.50\\
+Python, onnxruntime & 3.13.5, 1.32.0\\
+İşlemci sıcaklığı & 53,5--62,8~°C\\
+\kod{get\_throttled} & \kod{0xe0000}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\kod{get\_throttled} değerinin \kod{0xe0000} olması, ölçüm sırasında bir kısıtlama olmadığını, ancak kart açıldıktan sonra daha önce sıcaklık nedeniyle frekansın düşürüldüğünü gösterir \cite{rpi}. Ölçümde p95 değerinin ortancaya çok yakın olması da ölçüm sırasında yavaşlama yaşanmadığını desteklemektedir.
+
+\subsection{Ödünleşim: giriş boyutu}
+Aynı model dört farklı giriş boyutuyla çalıştırılmış, süre ve 4. turdaki doğruluk ölçülmüştür (Şekil~\ref{fig:odun}). Boyut 224'ten 128'e indiğinde süre 50,1~ms'den 16,3~ms'ye düşmüş, yani model üç kat hızlanmıştır. Buna karşılık yalnızca bir fotoğraf daha yanlış sınıflandırılmıştır. 80 fotoğrafta tek fotoğraflık fark kesin bir sonuç çıkarmak için küçüktür. Eğitim 224$\times$224 ile yapıldığı ve çıkarım süresi tepki süresini tek başına belirlemediği için sistemde bu boyut korunmuştur.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.97\columnwidth]{odunlesim.pdf}
+\caption{Giriş boyutuna göre çıkarım süresi ve 4. turdaki doğru sayısı (4 iş parçacığı).}
+\label{fig:odun}
+\end{figure}
+
+\subsection{Uçtan uca tepki süresi}
+Fare kağıtla örtülüp LED söndükten sonra kağıt hızla çekilmiş, fare ve LED aynı ağır çekim videoya kaydedilmiştir. Farenin tamamen açıldığı kare ile LED'in yandığı ilk kare, görüntü işleme betiğiyle bulunmuştur. Videonun yavaşlatma katı varsayılmamış, videodaki LED olaylarının aralıkları Pi günlüğündeki komut zamanlarıyla karşılaştırılarak hesaplanmıştır. 18 aralıkta kat 4,00 (sapma \%0,3) çıkmıştır. Buna göre bir kare 8,3~ms'ye, yani saniyede 120 kareye karşılık gelir. Bu, yönergede önerilen 240 kare/s'nin yarısıdır, ancak 8,3~ms'lik çözünürlük ölçülen sürenin yaklaşık \%4'üdür. Videonun normal hızda oynayan başındaki ve sonundaki tekrarlar kullanılmamıştır.
+
+Ağır çekimdeki 10 tekrarda süreler 175--259~ms arasındadır, ortanca 208~ms'dir (Tablo~\ref{tab:tepki}). Pi içinde, karenin alınmasından komutun yazılmasına kadar geçen süre aynı denemedeki 26 komutta ortanca 110~ms, en çok 149~ms'dir. Bu değer Tablo~\ref{tab:sure}'daki çıkarım süresinden uzundur, çünkü kareyi bekleme ve ön işlemeyi de içerir, kamera okuma da aynı çekirdekleri kullanır.
+
+\begin{table}[t]
+\caption{Uçtan uca tepki süresi (10 tekrar)}\label{tab:tepki}\centering
+\begin{tabular}{@{}lc@{}}\toprule
+Tekrarlar (ms) & 208, 175, 208, 184, 242, 175, 208, 259, 192, 217\\\midrule
+Ortanca & 208~ms\\
+En büyük & 259~ms\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Canlı çalışma ve dayanıklılık}
+İlk sürümde yanma ve sönme için aynı kural kullanılıyordu (0,80 eşiği, art arda 3 kare). Canlı denemede fare gösterilirken LED 26~s içinde 8 kez yanıp sönmüştür. İki eşikli kurala geçildikten sonraki denemede LED, fare görüldükten sonra 18~s kesintisiz yanık kalmıştır (Şekil~\ref{fig:canli}). Fare elle çevrilirken olasılık yaklaşık 2~s boyunca 0,50'nin altında kaldığı için LED bir kez sönüp yeniden yanmıştır. Bunun üzerine eğitime döndürülmüş örnekler eklenmiştir. İki denemede hareketler aynı olmadığından bu karşılaştırma yalnızca fikir vericidir.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.97\columnwidth]{canli.pdf}
+\caption{Canlı denemede farenin olasılığı ve LED'in durumu. Fare 6. saniyede konmuş, 30. saniyede kaldırılmıştır. Yaklaşık 15. saniyeden sonra elle çevrilmektedir. Model, döndürülmüş örnekler eklenmeden önceki sürümdür.}
+\label{fig:canli}
+\end{figure}
+
+Son sürümde kırmızı kalem 15~s boyunca kesintisiz olarak doğru sınıflandırılmış, saat de tanınmış, ikisinde de LED yanmamıştır. Pi yeniden başlatıldığında servis kendiliğinden açılmış ve hiçbir komut verilmeden fare tanınıp LED yakılmıştır. ESP32'nin kablosu çekildiğinde program 2~s sonra bunu günlüğe yazmış, kablo takılınca ESP32'nin yeniden başladığını algılayıp çalışmayı sürdürmüştür.
+
+\section{Tartışma}
+\textit{Hata analizi.} Çapraz doğrulamadaki 9 hatanın 7'si 1. turun testindedir. Bunların 5'i, başka hiçbir turda bulunmayan siyah çantadır ve model çantayı saat sanmıştır. 2'si farenin alttan görünüşüdür; bu görünüş de yalnızca 1. turda vardır. Diğer 2 hata elle kısmen örtülmüş saattir. Yani hatalar çoğunlukla modelin eğitimde hiç görmediği görüntülerden kaynaklanmaktadır.
+
+\textit{``Diğer'' sınıfı sınırlıdır.} Bu sınıfta az sayıda eşya vardır ve bazıları birden çok turda tekrar etmiştir. Yalnızca bir turla eğitilen ilk modelde, eğitimde bulunmayan telefon 0,82'ye varan olasılıkla fare sanılmıştı. Eşyalar eğitime eklenince bu hata kaybolmuştur, ancak hiç görülmemiş koyu renkli ve yuvarlak bir nesnenin yanlışlıkla LED'i yakması hâlâ mümkündür. Başarı değerleri her tür nesne için geçerli sayılmamalıdır.
+
+\textit{Nesneler tekildir.} Her sınıf tek bir nesneyle temsil edilmiştir. Model ``herhangi bir kalemi'' değil, kullanılan kırmızı kurşun kalemi öğrenmiştir. Dört turun üçü aynı ahşap zeminde çekilmiştir.
+
+\textit{Tepki süresinin bileşenleri.} En büyük pay kararın art arda 3 kare beklemesidir. Canlı sistem saniyede yaklaşık 13 kare işlediği için üç karenin tamamlanması yaklaşık 150~ms sürer. Model hızlandırılırsa hem kare hızı artar hem de bu bekleme kısalır. Art arda kare sayısını azaltmak da tepkiyi hızlandırır, ama yanlış yanma olasılığını artırır. Aynı ödünleşim olasılık eşiği için de geçerlidir.
+
+\textit{İyileştirmeler.} ``Diğer'' sınıfına daha çok eşya eklemek, her sınıf için birkaç farklı örnek kullanmak, modeli 192$\times$192 veya 128$\times$128 ile eğitip daha büyük bir test kümesinde denemek ve sıcaklık kaynaklı yavaşlamaya karşı karta soğutucu takmak ilk yapılabilecek işlerdir.
+
+\section{Sonuç}
+USB kameradan alınan görüntüyü Raspberry Pi 4 üzerinde sınıflandıran ve sonuca göre ESP32-S3'teki LED'i süren sistem uçtan uca çalışır durumdadır. Hazır MobileNetV2'nin yalnızca son katmanı yeniden eğitilmiş, sınıf başına 80 fotoğrafla yapılan turlar arası testte 0,972 doğruluk elde edilmiştir. Çıkarım süresinin ortancası 50,1~ms, uçtan uca tepki süresinin ortancası 208~ms'dir. Kararlı çalışma için modelin başarısı kadar karar kuralı ve hata durumlarının ele alınması da belirleyici olmuştur. Kodlar, fotoğraflar ve ham ölçümler proje deposundadır.
+
+\section*{Yapay Zekâ Kullanım Beyanı}
+Pi üzerindeki programların, eğitim ve ölçüm betiklerinin yazılmasında ve bu raporun taslağının hazırlanmasında yapay zekâ asistanı Claude (Anthropic) kullanılmıştır. Donanımın kurulumu, fotoğrafların çekilmesi ve ölçümlerin gerçek donanımda yapılması öğrenciye aittir. Raporlanan bütün sonuçlar gerçek kamera ve kartlarla elde edilmiştir, benzetici verisi kullanılmamıştır.
+
+\begin{thebibliography}{7}
+\bibitem{mobilenet} M.~Sandler, A.~Howard, M.~Zhu, A.~Zhmoginov ve L.-C.~Chen, ``MobileNetV2: Inverted residuals and linear bottlenecks,'' \textit{Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, ss.~4510--4520, 2018.
+\bibitem{imagenet} O.~Russakovsky, J.~Deng, H.~Su, J.~Krause, S.~Satheesh, S.~Ma, Z.~Huang vd., ``ImageNet large scale visual recognition challenge,'' \textit{International Journal of Computer Vision}, cilt 115, sayı 3, ss.~211--252, 2015.
+\bibitem{pan} S.~J.~Pan ve Q.~Yang, ``A survey on transfer learning,'' \textit{IEEE Transactions on Knowledge and Data Engineering}, cilt 22, sayı 10, ss.~1345--1359, 2010.
+\bibitem{yosinski} J.~Yosinski, J.~Clune, Y.~Bengio ve H.~Lipson, ``How transferable are features in deep neural networks?,'' \textit{Advances in Neural Information Processing Systems}, cilt 27, ss.~3320--3328, 2014.
+\bibitem{sklearn} F.~Pedregosa, G.~Varoquaux, A.~Gramfort, V.~Michel, B.~Thirion, O.~Grisel, M.~Blondel vd., ``Scikit-learn: Machine learning in Python,'' \textit{Journal of Machine Learning Research}, cilt 12, ss.~2825--2830, 2011.
+\bibitem{ort} ONNX Runtime, ``Python API belgeleri.'' [Çevrimiçi]. Erişim: \url{https://onnxruntime.ai/docs}
+\bibitem{rpi} Raspberry Pi Ltd., ``Raspberry Pi OS belgeleri: vcgencmd.'' [Çevrimiçi]. Erişim: \url{https://www.raspberrypi.com/documentation/computers/os.html}
+\end{thebibliography}
+\end{document}
