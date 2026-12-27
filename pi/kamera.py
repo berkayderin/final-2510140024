@@ -2,6 +2,7 @@
 USB kamera (UVC) erişimi, OpenCV ile. Kaynak bir kamera numarası (0 -> /dev/video0)
 veya deneme için bir video dosyası olabilir.
 """
+import threading
 import time
 
 import cv2
@@ -48,3 +49,37 @@ class Kamera:
 
     def __exit__(self, *_):
         self.kapat()
+
+
+class SonKare:
+    """
+    Kamerayı ayrı bir iş parçacığında okur ve yalnızca en yeni kareyi tutar. Böylece model eski
+    kareleri beklemez, kamera takılıp kalsa bile ana döngü durmaz. Kamera koparsa 2 s arayla yeniden açılır.
+    """
+
+    def __init__(self, kaynak, log):
+        self.kaynak, self.log = kaynak, log
+        self.kare, self.an, self.sira = None, 0.0, 0
+        self.yeni = threading.Condition()
+        threading.Thread(target=self._oku, daemon=True).start()
+
+    def _oku(self):
+        while True:
+            try:
+                with Kamera(self.kaynak) as kamera:
+                    self.log.info("kamera açıldı: %s", self.kaynak)
+                    while True:
+                        kare = kamera.oku()
+                        with self.yeni:
+                            self.kare, self.an, self.sira = kare, time.perf_counter(), self.sira + 1
+                            self.yeni.notify()
+            except KameraHatasi as e:
+                self.log.warning("kamera hatası: %s; 2 s sonra tekrar", e)
+                time.sleep(2)
+
+    def bekle(self, son_sira, sure):
+        """son_sira'dan yeni kareyi (sira, kare, alındığı an) verir; süre dolarsa None"""
+        with self.yeni:
+            if not self.yeni.wait_for(lambda: self.sira != son_sira, sure):
+                return None
+            return self.sira, self.kare, self.an
