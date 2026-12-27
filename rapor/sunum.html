@@ -1,0 +1,109 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Kamera ile Nesne Tanıma, Berkay Derin</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1d2430;-webkit-print-color-adjust:exact}
+section{width:1280px;height:720px;padding:56px 72px 48px;page-break-after:always;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+section:last-child{page-break-after:auto}
+h1{font-size:54px;line-height:1.12;letter-spacing:-.5px}
+h2{font-size:38px;line-height:1.18;letter-spacing:-.3px;margin-bottom:30px;max-width:1080px}
+p,li,td,th{font-size:24px;line-height:1.42}
+ul{padding-left:26px}li{margin-bottom:12px}
+.no{position:absolute;right:40px;bottom:26px;font-size:16px;color:#5a6472}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:56px;flex:1;align-items:center}
+.k{color:#5a6472}.kk{color:#5a6472;font-size:19px;line-height:1.4}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:600;color:#5a6472;font-size:20px;border-bottom:2px solid #1d2430;padding:8px 14px 8px 0}
+td{border-bottom:1px solid #dfe3e8;padding:10px 14px 10px 0}
+.s{text-align:right;font-variant-numeric:tabular-nums}
+.d{font-weight:700;color:#2a6fdb}
+code{font-family:Menlo,monospace;font-size:.86em}
+img{display:block;max-width:100%}
+.say{display:grid;gap:26px}.say b{display:block;font-size:52px;line-height:1.1;letter-spacing:-1px}.say span{font-size:22px;color:#5a6472}
+.b p,.b li,.b td{font-size:27px}.b th{font-size:22px}.b .kk{font-size:20px}.b .say b{font-size:60px}
+</style>
+
+<section style="justify-content:center">
+<h1 style="max-width:980px">Kameranın gördüğü nesneyi Raspberry Pi'de tanımak ve ESP32 ile LED yakmak</h1>
+<p style="margin-top:34px;max-width:900px"><b>Problem:</b> Görüntüyü internete göndermeden, küçük bir kartta yeterince hızlı tanımak.</p>
+<p style="margin-top:14px;max-width:900px"><b>Hedef:</b> Fare görülünce LED yansın. Saat, kalem ve başka eşyalarda sönük kalsın, titremesin.</p>
+<p class="k" style="margin-top:56px">Berkay Derin, 2510140024 · İleri Gömülü Sistemler, Final Projesi (F2)</p>
+<div class="no">1</div></section>
+
+<section><h2>Pi görüntüyü tanıyıp karar veriyor, ESP32 LED'i sürüyor</h2>
+<img src="sekiller/blok.png" style="width:1010px;margin:0 auto">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:26px">
+<p style="font-size:21px">UART: Pi pin 8 ve 10, 115200 bit/s. Her satırda checksum var, hatalı satır işlenmiyor.</p>
+<p style="font-size:21px">ESP32 yazılımı vize projesindekiyle aynı. Gönderdiği satırlar "ESP32 çalışıyor" bilgisini veriyor.</p></div>
+<div class="no">2</div></section>
+
+<section><h2>Dört turda, üç farklı koşulda 320 fotoğraf çektim</h2>
+<div class="iki" style="grid-template-columns:470px 1fr"><img src="sekiller/ornekler.png" style="width:470px">
+<div><table><tr><th>Tur</th><th>Zemin</th><th>Işık</th><th>Kullanım</th></tr>
+<tr><td>1, 2</td><td>ahşap</td><td>oda ışığı</td><td>eğitim</td></tr>
+<tr><td>3</td><td>halı</td><td>oda ışığı</td><td>eğitim</td></tr>
+<tr><td>4</td><td>ahşap</td><td>telefon feneri</td><td class="d">test</td></tr></table>
+<p style="margin-top:28px">Her turda sınıf başına 20 fotoğraf var.</p>
+<p style="margin-top:12px">Aynı turun fotoğrafları birbirine çok benziyor. Bu yüzden eğitim ve testi <b>turlara göre</b> ayırdım.</p></div></div>
+<div class="no">3</div></section>
+
+<section class="b"><h2 style="max-width:none">Hazır MobileNetV2'nin yalnızca son katmanını yeniden eğittim</h2>
+<div class="iki" style="align-items:start;grid-template-columns:1.05fr 1fr">
+<div><table>
+<tr><th>Adım</th><th>Ne yapılıyor</th></tr>
+<tr><td>Ön işleme</td><td>224×224, B,G,R → R,G,B, normalizasyon</td></tr>
+<tr><td>Özellikler</td><td>Hazır ağ, fotoğraf başına 1280 sayı</td></tr>
+<tr><td class="d">Son katman</td><td>4 sınıf, 5124 parametre, kendi fotoğraflarım</td></tr>
+<tr><td>Çalıştırma</td><td>Tek ONNX dosyası, 8,9 MB</td></tr></table></div>
+<div><p><b>Neden hazır model yetmedi?</b></p>
+<ul style="margin-top:12px"><li>1000 sınıfı içinde kurşun kalem ve akrepli kol saati yok.</li><li>"Hiçbiri değil" diyemiyor. Bunun için "diğer" sınıfını ekledim.</li></ul>
+<p style="margin-top:22px"><b>Eğitim, test ve canlı çalışma</b> aynı <code>on_isle</code> fonksiyonunu kullanıyor.</p></div></div>
+<div class="no">4</div></section>
+
+<section class="b"><h2>Model, görmediği turlardaki 320 fotoğrafın 311'ini doğru bildi</h2>
+<div class="iki" style="grid-template-columns:1.25fr 1fr;align-items:start">
+<div><table><tr><th>Gerçek</th><th class="s">fare</th><th class="s">saat</th><th class="s">kalem</th><th class="s">diğer</th><th class="s">Precision</th><th class="s">Recall</th></tr>
+<tr><td>fare</td><td class="s d">78</td><td class="s">0</td><td class="s">0</td><td class="s">2</td><td class="s">0,987</td><td class="s">0,975</td></tr>
+<tr><td>saat</td><td class="s">1</td><td class="s d">78</td><td class="s">0</td><td class="s">1</td><td class="s">0,940</td><td class="s">0,975</td></tr>
+<tr><td>kalem</td><td class="s">0</td><td class="s">0</td><td class="s d">80</td><td class="s">0</td><td class="s">1,000</td><td class="s">1,000</td></tr>
+<tr><td>diğer</td><td class="s">0</td><td class="s">5</td><td class="s">0</td><td class="s d">75</td><td class="s">0,962</td><td class="s">0,938</td></tr></table>
+<p class="kk" style="margin-top:18px">Her tur sırayla test oldu, model diğer üç turla eğitildi. Sütunlar modelin tahminidir.</p></div>
+<div class="say"><div><b>%97,2</b><span>turlar arası çapraz doğrulama, 311/320</span></div>
+<div><b>79 / 80</b><span>çalışan model, telefon feneriyle çekilen 4. tur</span></div>
+<p style="font-size:22px">Hataların çoğu, eğitimde hiç bulunmayan görüntülerde: siyah çanta ve farenin altı.</p></div></div>
+<div class="no">5</div></section>
+
+<section><h2>Fare göründükten yaklaşık 0,2 saniye sonra LED yanıyor</h2>
+<div class="iki" style="align-items:start">
+<div><p><b>Bir görüntüyü tanıma süresi</b> <span class="kk">(100 tekrar)</span></p>
+<table style="margin-top:8px"><tr><th>İş parçacığı</th><th class="s">Ortanca</th><th class="s">p95</th></tr>
+<tr><td>1</td><td class="s">117,9 ms</td><td class="s">118,3 ms</td></tr><tr><td>2</td><td class="s">68,2 ms</td><td class="s">68,5 ms</td></tr>
+<tr><td class="d">4</td><td class="s d">50,1 ms</td><td class="s">50,4 ms</td></tr></table>
+<p style="margin-top:28px"><b>Uçtan uca tepki</b> <span class="kk">(ağır çekim video, 10 tekrar)</span></p>
+<p style="margin-top:6px">Ortanca <b class="d">208 ms</b>, en uzun 259 ms. En büyük pay, art arda 3 kare beklemek.</p></div>
+<div><p><b>Ödünleşim: görüntü boyutu</b> <span class="kk">(4. tur)</span></p>
+<img src="sekiller/odunlesim.png" style="width:100%;margin-top:14px">
+<p style="margin-top:16px;font-size:22px">128×128 üç kat hızlı ve 1 fotoğraf daha fazla hata yapıyor. Eğitim 224 ile yapıldığı için 224'te kaldım.</p></div></div>
+<div class="no">6</div></section>
+
+<section><h2>En çok uğraştıran sorun LED'in titremesiydi</h2>
+<div class="iki" style="grid-template-columns:1fr 540px;align-items:start"><div><table>
+<tr><th>Sorun</th><th>Çözüm</th></tr>
+<tr><td>LED 26 saniyede 8 kez yanıp söndü</td><td>İki ayrı eşik: 0,80'de 3 kareyle yan, 0,50 altında 8 kareyle sön</td></tr>
+<tr><td>Telefonu fare sandı</td><td>"Diğer" sınıfına yeni eşyalar</td></tr>
+<tr><td>Fare çevrilince emin olamadı</td><td>Eğitime döndürülmüş fotoğraflar</td></tr>
+<tr><td>ESP32 kablosu çıkınca bağlantı kopuyor</td><td>2 saniyede fark et, geri gelince yeniden bağlan</td></tr></table></div>
+<div><img src="sekiller/canli.png" style="width:540px"><p class="kk" style="margin-top:12px">İki eşikli kuralla canlı deneme. LED 18 saniye kesintisiz yandı, fare çevrilirken bir kez 2 saniye söndü.</p></div></div>
+<div class="no">7</div></section>
+
+<section class="b"><h2>Sistem açılışta kendiliğinden başlıyor ve hedefi karşılıyor</h2>
+<div class="iki" style="align-items:start"><div><p><b>Çalışanlar</b></p><ul style="margin-top:14px">
+<li>Fare LED'i yakıyor; saat, kalem ve denenen diğer eşyalar yakmıyor.</li>
+<li>Doğruluk %97,2, tepki süresi 208 ms.</li>
+<li>Pi yeniden başlayınca ve ESP32 kablosu çıkıp takılınca kendisi devam ediyor.</li></ul></div>
+<div><p><b>Sınırlar ve sonraki adımlar</b></p><ul style="margin-top:14px">
+<li>Model yalnızca benim nesnelerimi öğrendi. Her sınıfa farklı örnekler gerekiyor.</li>
+<li>Hiç görmediği koyu renkli bir eşya yanılmaya yol açabilir. "Diğer" sınıfı büyütülmeli.</li>
+<li>Kart uzun çalışmada ısınıp yavaşladı, soğutucu takılmalı.</li></ul></div></div>
+<p class="k" style="font-size:21px">Kod, fotoğraflar ve ölçümler: github.com/berkayderin/final-2510140024<br>Kod yazımında yapay zekâ asistanı (Claude) kullanıldı.</p>
+<div class="no">8</div></section></html>

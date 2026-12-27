@@ -69,7 +69,7 @@ MobileNetV2'nin yalnızca son katmanı kendi fotoğraflarımla yeniden eğitilir
 |---|---|---|
 | 1, 2 | ahşap zemin, oda ışığı | eğitim |
 | 3 | halı, oda ışığı | eğitim |
-| 4 | ahşap zemin, masa lambası | test |
+| 4 | ahşap zemin, telefon feneri | test |
 
 | Ölçüm | Doğruluk |
 |---|---|
