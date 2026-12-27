@@ -27,11 +27,11 @@ from yayin import PORT, Yayin
 VERI = os.path.join(KOK, "veri")
 DEFTER = os.path.join(VERI, "kayit_defteri.csv")
 ALANLAR = ["dosya", "sinif", "tur", "kosul", "parlaklik", "tarih"]
-SINIFLAR = {
-    "fare": "Fareyi koyun.",
-    "saat": "Kol saatini koyun.",
-    "kalem": "Kalemi koyun.",
-    "diger": "Masayı boşaltın. İlk 5 fotoğraf boş masa. Sonra çakmak, gözlük, anahtar gibi başka şeyler koyun.",
+SINIFLAR = {                # sınıf -> çekim adımları; fotoğraflar adımlara eşit bölünür
+    "fare": ["FAREYİ koyun."],
+    "saat": ["KOL SAATİNİ koyun."],
+    "kalem": ["KALEMİ koyun."],
+    "diger": ["Hiçbir şey koymayın, zemin BOŞ kalsın.", "ÇAKMAĞI koyun.", "GÖZLÜĞÜ koyun.", "ANAHTARI koyun."],
 }
 ARALIK = 2.0                # s, nesneyi çevirip eli çekmeye yeter
 KARANLIK = 50               # ortalama parlaklık (0-255) bunun altındaysa uyarı
@@ -67,15 +67,19 @@ def enter_bekle(kamera, yayin, yazi):
 def cek(kamera, yayin, sinif, tur, kosul, adet):
     klasor = os.path.join(VERI, sinif)
     os.makedirs(klasor, exist_ok=True)
-    kareler, sonraki = [], time.monotonic() + ARALIK
-    while len(kareler) < adet:
-        kare = kamera.oku()
-        yayin.goster(kare, f"{sinif}  {len(kareler)}/{adet}")
-        if time.monotonic() >= sonraki:
-            sonraki += ARALIK
-            kareler.append((kare, datetime.now()))
-            print(f"\a\r  {len(kareler):2d}/{adet} çekildi, nesneyi çevirin ", end="", flush=True)
-    print()
+    adimlar, kareler = SINIFLAR[sinif], []
+    for n, adim in enumerate(adimlar, 1):
+        print(f"\n[{sinif}] {adim} Hazır olunca Enter'a basın.", flush=True)
+        enter_bekle(kamera, yayin, f"{sinif}: Enter bekleniyor")
+        hedef, sonraki = adet * n // len(adimlar), time.monotonic() + ARALIK
+        while len(kareler) < hedef:
+            kare = kamera.oku()
+            yayin.goster(kare, f"{sinif}  {len(kareler)}/{hedef}")
+            if time.monotonic() >= sonraki:
+                sonraki += ARALIK
+                kareler.append((kare, datetime.now()))
+                print(f"\a\r  {len(kareler):2d}/{hedef} çekildi ", end="", flush=True)
+        print()
 
     # Eski fotoğraflar ancak yeni çekim tamamlanınca silinir
     for eski in glob.glob(os.path.join(klasor, f"t{tur}_*.jpg")):
@@ -108,8 +112,6 @@ def main():
             print(f"Görüntü tarayıcıda: http://rpi.local:{PORT}")
             print("Nesne yeşil karenin içinde olsun ve karenin en az yarısını kaplasın.")
             for sinif in [a.sinif] if a.sinif else SINIFLAR:
-                print(f"\n{sinif.upper()}: {SINIFLAR[sinif]} Hazır olunca Enter'a basın.", flush=True)
-                enter_bekle(kamera, yayin, f"{sinif}: Enter bekleniyor")
                 cek(kamera, yayin, sinif, a.tur, a.kosul, a.adet)
             print(f"\nTur {a.tur} bitti.")
     except KameraHatasi as e:
