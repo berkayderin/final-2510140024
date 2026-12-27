@@ -31,7 +31,10 @@ SINIFLAR = {                # sınıf -> çekim adımları; fotoğraflar adımla
     "fare": ["FAREYİ koyun."],
     "saat": ["KOL SAATİNİ koyun."],
     "kalem": ["KALEMİ koyun."],
-    "diger": ["Hiçbir şey koymayın, zemin BOŞ kalsın.", "ÇAKMAĞI koyun.", "GÖZLÜĞÜ koyun.", "ANAHTARI koyun."],
+    "diger": ["Hiçbir şey koymayın, zemin BOŞ kalsın.",
+              "RASTGELE 1. eşyayı koyun (fare, saat, kalem OLMASIN).",
+              "RASTGELE 2. eşyayı koyun (fare, saat, kalem OLMASIN).",
+              "RASTGELE 3. eşyayı koyun (fare, saat, kalem OLMASIN)."],
 }
 ARALIK = 2.0                # s, nesneyi çevirip eli çekmeye yeter
 KARANLIK = 50               # ortalama parlaklık (0-255) bunun altındaysa uyarı
