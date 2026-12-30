@@ -96,10 +96,10 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <div class="ok">→</div><div class="kutu"><h3>1. Ön işleme</h3><p>Görüntü 224×224 piksel boyutuna getirilir, renk değerleri normalize edilir.</p></div>
 <div class="ok">→</div><div class="kutu"><h3>2. Özellik çıkarma</h3><p>Hazır MobileNetV2 katmanları görüntüden 1280 özellik çıkarır.</p></div>
 <div class="ok">→</div><div class="kutu m"><h3>3. Sınıflandırma</h3><p>Son katman dört sınıfın olasılığını hesaplar. <b>Yalnızca bu katman eğitildi.</b></p></div></div>
-<p style="margin-top:14px">Soldaki test fotoğrafının sonucu: <b class="d">fare %98</b>, diğer %2, saat %0, kalem %0.</p>
-<div class="iki" style="margin-top:20px">
-<div><h3>Neden transfer öğrenme?</h3><p>320 fotoğraf, bir ağı sıfırdan eğitmek için yetersizdir. Bu nedenle MobileNetV2'nin bir milyondan fazla görüntüden öğrendiği özelliklerden yararlanıldı.</p></div>
-<div><h3>Hazır model neden yeterli değil?</h3><p>Tanıdığı 1000 sınıf arasında kurşun kalem ve akrepli kol saati bulunmuyor. Hedef dışı nesneler için ayrı bir sınıfı da yok.</p></div></div>
+<p style="margin-top:22px">Soldaki test fotoğrafının sonucu: <b class="d">fare %98</b>, diğer %2, saat %0, kalem %0.</p>
+<div class="iki" style="margin-top:34px">
+<div><h3>Neden transfer öğrenme?</h3><p>320 fotoğraf, bir ağı sıfırdan eğitmek için yetersizdir.</p></div>
+<div><h3>Hazır model neden yeterli değil?</h3><p>Tanıdığı 1000 sınıf arasında kurşun kalem ve akrepli kol saati bulunmuyor.</p></div></div>
 <dl><div><dt>MobileNetV2</dt><dd>Mobil cihazlar için tasarlanmış, az işlem gerektiren sinir ağı.</dd></div>
 <div><dt>Transfer öğrenme</dt><dd>Bir görev için eğitilmiş modelin yeni bir göreve uyarlanması.</dd></div>
 <div><dt>ONNX</dt><dd>Modelin farklı platformlarda çalışmasını sağlayan dosya biçimi. Boyutu 8,9 MB.</dd></div></dl>
@@ -123,9 +123,9 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 
 <section><h2>Sistem yaklaşık 0,2 saniyede tepki veriyor</h2>
 <div class="iki" style="grid-template-columns:400px 1fr;gap:56px">
-<div><div class="buyuk">208 ms</div><p style="margin-top:6px">Farenin görünmesinden LED'in yanmasına kadar geçen süre. 10 ölçümün ortancasıdır, en uzun ölçüm 259 ms.</p>
-<h3 style="margin-top:22px">Ölçüm yöntemi</h3><p>Ağır çekim videoda, farenin göründüğü kare ile LED'in yandığı kare arasındaki süre hesaplandı.</p>
-<h3 style="margin-top:22px">En büyük bileşen</h3><p>Karar için art arda üç karenin beklenmesi, yaklaşık 150 ms.</p></div>
+<div><div class="buyuk">208 ms</div><p style="margin-top:6px">Farenin görünmesinden LED'in yanmasına kadar geçen süre (ortanca). En uzun ölçüm 259 ms.</p>
+<h3 style="margin-top:22px">Ölçüm yöntemi</h3><p>Ağır çekim video, 10 tekrar</p>
+<h3 style="margin-top:22px">En büyük bileşen</h3><p>Art arda 3 karenin beklenmesi, yaklaşık 150 ms</p></div>
 <div><h3>İş parçacığı sayısına göre sınıflandırma süresi</h3>
 <div class="cub" style="margin-top:8px"><span>1 iş parçacığı</span><div><i style="width:354px"></i>117,9 ms <span class="k">p95 118,3</span></div>
 <span>2 iş parçacığı</span><div><i style="width:205px"></i>68,2 ms <span class="k">p95 68,5</span></div>
@@ -135,7 +135,7 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <span>192×192</span><div><i style="width:109px"></i>36,2 ms <span class="k">79/80 doğru</span></div>
 <span>160×160</span><div><i style="width:78px"></i>26,0 ms <span class="k">78/80 doğru</span></div>
 <span>128×128</span><div><i style="width:49px"></i>16,3 ms <span class="k">78/80 doğru</span></div></div>
-<p style="margin-top:14px;font-size:20px">Koyu mavi çubuklar kullanılan ayarı gösterir. Model 224×224 ile eğitildiği için bu boyut korundu.</p></div></div>
+<p style="margin-top:14px;font-size:20px">Koyu mavi: kullanılan ayar</p></div></div>
 <dl><div><dt>Ortanca</dt><dd>Sıralanmış ölçümlerin ortasındaki değer.</dd></div>
 <div><dt>p95</dt><dd>Ölçümlerin %95'inin aşmadığı değer.</dd></div>
 <div><dt>İş parçacığı</dt><dd>Bir programın eş zamanlı yürütülebilen bölümü.</dd></div>
