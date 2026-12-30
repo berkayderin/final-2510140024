@@ -32,6 +32,9 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 .bag{table-layout:fixed;margin-top:6px}.bag th{font-size:22px;color:#1d2430}.bag td{font-size:24px;padding:9px 0}.bag th{padding-right:0}
 .bag th:nth-child(1){width:294px}.bag th:nth-child(2){width:252px}.bag th:nth-child(3){width:254px}.bag th:nth-child(4){width:184px}
 .bag :is(th,td):nth-child(n+2){text-align:center}.bag td:nth-child(even){font-weight:700}.bag svg{vertical-align:middle}
+/* 3. slayt */
+.veri{grid-template-columns:544px 1fr;gap:60px;align-items:center}.veri img{width:544px}
+.veri p,.veri td{font-size:24px}.veri td{padding:14px 12px 14px 0}.veri table{margin:30px 0 34px}.veri p+p{margin-top:16px}
 /* 4. slayt */
 .akis{display:grid;grid-template-columns:196px 34px 1fr 34px 1fr 34px 1fr;gap:12px;align-items:center}
 .akis .ok{font-size:34px;color:#5a6472;text-align:center}
@@ -82,17 +85,14 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 
 <section><div class="konu">Veri toplama planı</div>
 <h2>320 fotoğraflık veri kümesi dört turda oluşturuldu</h2>
-<div class="iki" style="grid-template-columns:426px 1fr;gap:46px"><img src="sekiller/ornekler.png" style="width:426px">
-<div><p>Her turda sınıf başına 20 fotoğraf çekildi, nesnelerin konumu ve açısı değiştirildi. "Diğer" sınıfı çanta, kablo ve telefon gibi eşyaları içerir.</p>
-<table style="margin-top:12px"><tr><th>Tur</th><th>Zemin</th><th>Işık</th><th>Kullanım</th></tr>
-<tr><td>1 ve 2</td><td>ahşap</td><td>oda ışığı</td><td>eğitim</td></tr>
-<tr><td>3</td><td>halı</td><td>oda ışığı</td><td>eğitim</td></tr>
-<tr><td>4</td><td>ahşap</td><td>telefon feneri</td><td class="d">test</td></tr></table>
-<h3 style="margin-top:20px">Eğitim ve test ayrımı</h3>
-<p>Aynı turun fotoğrafları birbirine çok benzediği için rastgele ayrım, başarıyı olduğundan yüksek gösterebilir. Bu nedenle ayrım turlara göre yapıldı.</p></div></div>
-<dl><div><dt>Sınıf</dt><dd>Modelin ayırt ettiği nesne türü.</dd></div>
-<div><dt>Eğitim verisi</dt><dd>Modelin öğrenmek için kullandığı fotoğraflar.</dd></div>
-<div><dt>Test verisi</dt><dd>Başarıyı ölçmek için ayrılan, eğitimde kullanılmayan fotoğraflar.</dd></div></dl>
+<div class="iki veri"><img src="sekiller/ornekler.png">
+<div><p>Her turda, her sınıftan 20 fotoğraf çekildi. Nesnelerin konumu ve açısı değiştirildi.</p>
+<table><tr><th>Tur</th><th>Ortam</th><th>Kullanım</th></tr>
+<tr><td>1 ve 2</td><td>ahşap zemin, oda ışığı</td><td>eğitim</td></tr>
+<tr><td>3</td><td>halı, oda ışığı</td><td>eğitim</td></tr>
+<tr><td>4</td><td>ahşap zemin, telefon feneri</td><td class="d">test</td></tr></table>
+<p>Model 240 fotoğrafla eğitildi, eğitimde kullanılmayan 80 fotoğrafla test edildi.</p>
+<p>Aynı turdaki fotoğraflar birbirine benzediğinden test için ayrı bir tur seçildi.</p></div></div>
 <div class="no">3</div></section>
 
 <section><div class="konu">Özellikler ve model</div>
