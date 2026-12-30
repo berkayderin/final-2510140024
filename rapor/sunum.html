@@ -11,7 +11,6 @@ h3{font-size:23px;line-height:1.3;margin-bottom:6px}
 p,li,td,th{font-size:22px;line-height:1.4}
 ul{padding-left:24px}li{margin-bottom:10px}
 .no{position:absolute;right:30px;bottom:14px;font-size:15px;color:#5a6472}
-.konu{position:absolute;left:64px;top:15px;font-size:18px;line-height:1.2;color:#5a6472}
 .iki{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
 .k{color:#5a6472}
 table{border-collapse:collapse;width:100%}
@@ -25,9 +24,8 @@ img{display:block;max-width:100%}
 dl{margin-top:auto;border-top:2px solid #1d2430;padding-top:12px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:34px}
 dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;line-height:1.36;color:#3b4452}
 /* 1. slayt */
-.kapak{display:grid;grid-template-columns:1fr 672px;gap:48px;margin-top:34px}
-.kapak figure{margin:0}.kapak svg{display:block}
-.kapak figcaption{font-size:18px;color:#5a6472;margin-top:8px}
+.kapak{display:grid;grid-template-columns:1fr 656px;gap:48px;margin-top:40px;align-items:center}.kapak h3{font-size:26px}.kapak p{text-wrap:balance}
+.kunye{margin-top:auto;border-top:1px solid #c9d0d8;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;font-size:20px;line-height:1.4}
 /* 2. slayt */
 .bag{table-layout:fixed;margin-top:6px}.bag th{font-size:22px;color:#1d2430}.bag td{font-size:24px;padding:9px 0}.bag th{padding-right:0}
 .bag th:nth-child(1){width:294px}.bag th:nth-child(2){width:252px}.bag th:nth-child(3){width:254px}.bag th:nth-child(4){width:184px}
@@ -36,10 +34,19 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 .veri{grid-template-columns:544px 1fr;gap:60px;align-items:center}.veri img{width:544px}
 .veri p,.veri td{font-size:24px}.veri td{padding:14px 12px 14px 0}.veri table{margin:30px 0 34px}.veri p+p{margin-top:16px}
 /* 4. slayt */
-.adimlar{display:grid;grid-template-columns:536px 1fr;column-gap:52px;row-gap:12px;align-items:center}.adimlar h3{font-size:26px;margin-bottom:4px}
-.serit{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.serit img{width:100%;height:140px;object-fit:cover;object-position:center top}
-.asagi{justify-self:center}
-.bar{display:grid;grid-template-columns:2.2fr 1fr;gap:6px;text-align:center;font-size:24px;font-weight:700;line-height:1.3}.bar div{padding:22px 0;background:#e4e8ed}.bar span{font-size:20px;font-weight:400}.bar div+div{background:#2a6fdb;color:#fff}
+.adimlar{display:grid;grid-template-columns:536px 1fr;column-gap:52px;row-gap:16px}.adimlar h3{font-size:26px;margin-bottom:4px}.adimlar li{margin-bottom:4px}
+.gorsel{display:flex;flex-direction:column;padding-top:5px}.asagi{margin:auto;position:relative;top:9px}
+.serit{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.serit img{width:100%;height:126px;object-fit:cover;object-position:center 20%}
+.bar{display:grid;grid-template-columns:1.65fr 1fr;gap:6px;text-align:center;font-size:24px;font-weight:700;line-height:1.3}.bar div{padding:32px 0;background:#e4e8ed}.bar span{font-size:20px;font-weight:400}.bar div+div{background:#2a6fdb;color:#fff}
+/* 5. slayt */
+.duz p{font-size:24px}.duz b{white-space:nowrap}.duz p+p{margin-top:14px}
+/* 7. slayt */
+.yan{display:grid;grid-template-columns:1fr 350px;gap:44px;margin-top:14px;align-items:center}.yan>div+div{display:flex;gap:6px}.yan svg{display:block}
+/* 8. slayt */
+.sonuc{display:flex;justify-content:space-between;margin-top:34px}
+/* fotoğraf üstü sarı etiketler: 1. ve 8. slayt */
+.foto{display:block}.foto text{font-size:50px;font-weight:700;text-anchor:middle;fill:#1d2430}.foto rect{fill:#ffd60a}
+.foto g{fill:none}.dis{stroke:#1d2430;stroke-width:15}.ic{stroke:#ffd60a;stroke-width:8}
 /* çubuklar */
 .cub{display:grid;grid-template-columns:max-content 1fr;gap:9px 14px;align-items:center;font-size:20px}
 .cub div{display:flex;align-items:center;gap:10px;white-space:nowrap}
@@ -48,21 +55,21 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 .genis td{font-size:25px;padding-top:15px;padding-bottom:15px}.genis th{font-size:21px}
 </style>
 
-<section><div class="konu">Problem ve hedef</div>
+<section>
 <h1>Kamera ile Nesne Tanıma ve LED Kontrolü</h1>
 <p class="k" style="margin-top:10px;font-size:24px">İleri Gömülü Sistemler, Final Projesi (F2)</p>
 <div class="kapak">
-<div><h3>Problem</h3>
+<div class="duz"><h3>Problem</h3>
 <p>Görüntüyü uzak bir sunucuda işlemek internet bağlantısı gerektirir ve gecikmeyi artırır.</p>
-<h3 style="margin-top:26px">Hedef</h3>
-<p>Görüntüyü doğrudan Raspberry Pi üzerinde sınıflandırmak ve bilgisayar faresi algılandığında ESP32'ye bağlı LED'i yakmak. LED; kol saati, kalem ve diğer nesnelerde sönük kalmalıdır.</p></div>
-<figure><svg viewBox="0 0 1280 720" width="672" height="378"><image href="sekiller/duzenek.jpg" width="1280" height="720"/>
-<path d="M1040 252V92" stroke="#1d2430" stroke-width="4"/><text x="1040" y="78" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial" font-size="40" font-weight="700" fill="#1d2430">LED</text></svg>
-<figcaption>Proje düzeneği. Fare kameranın önünde olduğu için LED yanıyor.</figcaption></figure></div>
-<p style="margin-top:auto"><b>Berkay Derin</b>, 2510140024<br>Burdur Mehmet Akif Ersoy Üniversitesi<br><span class="k">Dersin öğretim üyesi: Dr. Murat Sürücü</span></p>
+<h3 style="margin-top:28px">Hedef</h3>
+<p>Görüntüyü doğrudan Raspberry Pi üzerinde sınıflandırmak ve bilgisayar faresi algılandığında ESP32'ye bağlı LED'i yakmak. Fare dışındaki nesnelerde LED sönük kalmalıdır.</p></div>
+<svg class="foto" viewBox="0 0 1280 720" width="656" height="369"><image href="sekiller/duzenek.jpg" width="1280" height="720"/>
+<g class="dis"><path d="M1040 80V244"/><circle cx="1040" cy="271" r="27"/></g><g class="ic"><path d="M1040 80V244"/><circle cx="1040" cy="271" r="27"/></g><rect x="913" y="20" width="254" height="60"/><text x="1040" y="66" style="font-size:46px">LED yanık</text>
+<rect x="133" y="102" width="124" height="60"/><text x="195" y="148" style="font-size:46px">fare</text></svg></div>
+<div class="kunye"><span><b>Berkay Derin</b>, 2510140024</span><span>Burdur Mehmet Akif Ersoy Üniversitesi</span><span>Dersin öğretim üyesi: Dr. Murat Sürücü</span></div>
 <div class="no">1</div></section>
 
-<section><div class="konu">Mimari ve bağlantı</div>
+<section>
 <h2>Sistemin yapısı</h2>
 <svg viewBox="0 0 1152 262" width="1152" height="262" font-family="Helvetica Neue,Helvetica,Arial" fill="#1d2430" style="flex:none">
 <defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2430"/></marker></defs>
@@ -78,11 +85,11 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <tr><td>LED komutu</td><td>pin 8</td><td><svg width="190" height="16" viewBox="0 0 190 16"><path d="M4 8H186" stroke="#1d2430" stroke-width="2.5" fill="none" marker-end="url(#u)"/></svg></td><td>GPIO18</td><td></td></tr>
 <tr><td>Onay</td><td>pin 10</td><td><svg width="190" height="16" viewBox="0 0 190 16"><path d="M4 8H186" stroke="#1d2430" stroke-width="2.5" fill="none" marker-start="url(#u)" stroke-dasharray="7 5"/></svg></td><td>GPIO17</td><td></td></tr>
 <tr><td>Ortak toprak</td><td>pin 6</td><td><svg width="190" height="16" viewBox="0 0 190 16"><path d="M4 8H186" stroke="#1d2430" stroke-width="2.5" fill="none" /></svg></td><td>GND</td><td></td></tr></table>
-<dl><div><dt>UART</dt><dd>Verinin bit bit iletildiği seri haberleşme yöntemi.</dd></div>
-<div><dt>ACK</dt><dd>Komutun alındığını bildiren onay mesajı.</dd></div></dl>
+<dl style="grid-auto-flow:row;grid-template-columns:744px 1fr"><div><dt>UART (Universal Asynchronous Receiver-Transmitter)</dt><dd>Evrensel asenkron alıcı-verici. Verinin bit bit iletildiği seri haberleşme yöntemi.</dd></div>
+<div><dt>Onay (ACK, acknowledgement)</dt><dd>Komutun alındığını bildiren mesaj.</dd></div></dl>
 <div class="no">2</div></section>
 
-<section><div class="konu">Veri toplama planı</div>
+<section>
 <h2>Fotoğraf veri kümesi</h2>
 <div class="iki veri"><img src="sekiller/ornekler.png">
 <div><p>Toplam 320 fotoğraf çekildi. Her turda her sınıftan 20 fotoğraf var. Nesnelerin konumu ve açısı değiştirildi.</p>
@@ -94,83 +101,55 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <p>Aynı turdaki fotoğraflar birbirine benzediğinden test için ayrı bir tur seçildi.</p></div></div>
 <div class="no">3</div></section>
 
-<section><div class="konu">Özellikler ve model</div>
+<section>
 <h2>Kullanılan model: MobileNetV2</h2>
 <div class="adimlar">
-<div><h3>1. Hazır model</h3><p>MobileNetV2, Google'ın mobil ve gömülü cihazlar için geliştirdiği görüntü sınıflandırma modelidir. Bir milyondan fazla fotoğrafla eğitilmiştir, 1000 sınıfı tanır.</p></div>
-<div class="serit"><img src="sekiller/ornek_kedi.jpg"><img src="sekiller/ornek_kopek.jpg"><img src="sekiller/ornek_muz.jpg"><img src="sekiller/ornek_otobus.jpg"></div>
-<span></span><svg class="asagi" width="26" height="34" viewBox="0 0 26 34"><path d="M13 0V24" stroke="#2a6fdb" stroke-width="5"/><path d="M1 19L13 34L25 19z" fill="#2a6fdb"/></svg>
-<div><h3>2. Transfer öğrenme</h3><p>Önceki katmanlar görüntüden kenar, şekil ve doku gibi özellikleri çıkarır. Son katman bu özelliklere göre sınıfı belirler. Eğitimde 240 fotoğraf kullanıldı.</p></div>
-<div class="bar"><div>Önceki katmanlar<br><span>aynı kaldı</span></div><div>Son katman<br><span>yeniden eğitildi</span></div></div>
-<span></span><svg class="asagi" width="26" height="34" viewBox="0 0 26 34"><path d="M13 0V24" stroke="#2a6fdb" stroke-width="5"/><path d="M1 19L13 34L25 19z" fill="#2a6fdb"/></svg>
-<div><h3>3. Projedeki model</h3><p>Dört sınıfı tanır: fare, saat, kalem ve diğer.</p></div>
-<div class="serit"><img src="../veri/fare/t1_01.jpg"><img src="../veri/saat/t4_09.jpg"><img src="../veri/kalem/t1_01.jpg"><img src="../veri/diger/t3_06.jpg"></div>
+<div><h3>1. Hazır model</h3><ul><li>MobileNetV2, Google'ın mobil ve gömülü cihazlar için geliştirdiği görüntü sınıflandırma modelidir.</li><li>Bir milyondan fazla fotoğrafla eğitilmiştir.</li><li>1000 sınıfı tanır: kedi, köpek, muz, otobüs ...</li></ul></div>
+<div class="gorsel"><div class="serit"><img src="sekiller/ornek_kedi.jpg"><img src="sekiller/ornek_kopek.jpg"><img src="sekiller/ornek_muz.jpg"><img src="sekiller/ornek_otobus.jpg"></div><svg class="asagi" width="22" height="29" viewBox="0 0 26 34"><path d="M13 0V24" stroke="#2a6fdb" stroke-width="5"/><path d="M1 19L13 34L25 19z" fill="#2a6fdb"/></svg></div>
+<div><h3>2. Transfer öğrenme (transfer learning)</h3><ul><li>Hazır bir modelin yeni bir iş için kullanılmasıdır.</li><li>Hazır modelde kurşun kalem ve akrepli kol saati sınıfları yoktur.</li><li>Sınıfı son katman belirlediği için yalnızca bu katman, 240 fotoğrafla yeniden eğitildi.</li></ul></div>
+<div class="gorsel"><div class="bar"><div>Önceki katmanlar aynı kaldı<br><span>özellik çıkarır: kenar, şekil, doku</span></div><div>Yeni son katman<br><span>sınıfı belirler</span></div></div><svg class="asagi" width="22" height="29" viewBox="0 0 26 34"><path d="M13 0V24" stroke="#2a6fdb" stroke-width="5"/><path d="M1 19L13 34L25 19z" fill="#2a6fdb"/></svg></div>
+<div><h3>3. Projedeki model</h3><ul><li>Dört sınıfı tanır: fare, saat, kalem ve diğer.</li><li>Bilgisayarda eğitildi, Raspberry Pi üzerinde çalışır.</li></ul></div>
+<div class="gorsel"><div class="serit"><img src="../veri/fare/t1_01.jpg"><img src="../veri/saat/t4_09.jpg"><img src="../veri/kalem/t1_01.jpg"><img src="../veri/diger/t3_06.jpg"></div></div>
 </div>
 <div class="no">4</div></section>
 
-<section class="genis"><div class="konu">Model başarısı</div>
+<section class="genis">
 <h2>Test sonuçları</h2>
-<div class="iki" style="grid-template-columns:1.32fr 1fr;gap:50px">
-<div><table><tr><th style="border:0"></th><th colspan="4" style="text-align:right;border:0;padding-bottom:0">Tahmin edilen sınıf</th><th style="border:0"></th><th style="border:0"></th></tr>
-<tr><th>Gerçek sınıf</th><th class="s">fare</th><th class="s">saat</th><th class="s">kalem</th><th class="s">diğer</th><th class="s">Precision</th><th class="s">Recall</th></tr>
-<tr><td>fare</td><td class="s d">78</td><td class="s">0</td><td class="s">0</td><td class="s">2</td><td class="s">0,987</td><td class="s">0,975</td></tr>
-<tr><td>saat</td><td class="s">1</td><td class="s d">78</td><td class="s">0</td><td class="s">1</td><td class="s">0,940</td><td class="s">0,975</td></tr>
-<tr><td>kalem</td><td class="s">0</td><td class="s">0</td><td class="s d">80</td><td class="s">0</td><td class="s">1,000</td><td class="s">1,000</td></tr>
-<tr><td>diğer</td><td class="s">0</td><td class="s">5</td><td class="s">0</td><td class="s d">75</td><td class="s">0,962</td><td class="s">0,938</td></tr></table></div>
-<div><div class="buyuk">%97,2</div><p style="margin-top:6px">Çapraz doğrulamada 320 fotoğrafın 311'i doğru sınıflandırıldı.</p>
-<div class="buyuk" style="margin-top:30px">79 / 80</div><p style="margin-top:6px">Pi'de çalışan modelin 4. turdaki sonucu. Bu turun ışık koşulu eğitim verisinde yoktu.</p></div></div>
-<dl><div><dt>Karışıklık matrisi</dt><dd>Gerçek ve tahmin edilen sınıfları karşılaştıran tablo. Mavi değerler doğru tahminlerdir.</dd></div>
-<div><dt>Precision</dt><dd>Bir sınıf için yapılan tahminlerin doğru olma oranı. Fare: 78/79.</dd></div>
-<div><dt>Recall</dt><dd>Bir sınıftaki örneklerin doğru bulunma oranı. Fare: 78/80.</dd></div>
-<div><dt>Çapraz doğrulama</dt><dd>Her turun sırayla test, diğer turların eğitim için kullanılması.</dd></div></dl>
+<div class="duz">
+<p>Model, üç turun fotoğraflarıyla eğitildi ve kalan turun fotoğraflarıyla test edildi. Bu işlem dört turun her biri için tekrarlandı. Bu yönteme <b>çapraz doğrulama (cross-validation)</b> denir.</p>
+<p>Testlerin sonunda 320 fotoğrafın 311'i doğru sınıflandırıldı. <b>Doğruluk (accuracy)</b> %97,2'dir.</p>
+<p><b>Karışıklık matrisi (confusion matrix)</b>, her sınıftan 80 fotoğrafın nasıl tahmin edildiğini gösterir.</p></div>
+<svg viewBox="0 0 1152 277" width="1152" height="277" font-family="Helvetica Neue,Helvetica,Arial" style="flex:none;margin-top:26px"><text x="692.0" y="20" text-anchor="middle" fill="#5a6472" font-weight="400" font-size="21">modelin tahmini</text><text x="0" y="56" text-anchor="start" fill="#5a6472" font-weight="400" font-size="21">gerçek sınıf</text><text x="344.0" y="56" text-anchor="middle" fill="#1d2430" font-weight="400" font-size="24">fare</text><text x="576.0" y="56" text-anchor="middle" fill="#1d2430" font-weight="400" font-size="24">saat</text><text x="808.0" y="56" text-anchor="middle" fill="#1d2430" font-weight="400" font-size="24">kalem</text><text x="1040.0" y="56" text-anchor="middle" fill="#1d2430" font-weight="400" font-size="24">diğer</text><text x="0" y="103.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">fare</text><rect x="232" y="72" width="224" height="46" fill="#1a7f42"/><text x="344.0" y="104.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="28">78</text><rect x="464" y="72" width="224" height="46" fill="#e4e8ed"/><text x="576.0" y="104.5" text-anchor="middle" fill="#9aa2ad" font-weight="400" font-size="25">0</text><rect x="696" y="72" width="224" height="46" fill="#e4e8ed"/><text x="808.0" y="104.5" text-anchor="middle" fill="#9aa2ad" font-weight="400" font-size="25">0</text><rect x="928" y="72" width="224" height="46" fill="#e4e8ed"/><text x="1040.0" y="104.5" text-anchor="middle" fill="#1d2430" font-weight="700" font-size="25">2</text><text x="0" y="156.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">saat</text><rect x="232" y="125" width="224" height="46" fill="#e4e8ed"/><text x="344.0" y="157.5" text-anchor="middle" fill="#1d2430" font-weight="700" font-size="25">1</text><rect x="464" y="125" width="224" height="46" fill="#1a7f42"/><text x="576.0" y="157.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="28">78</text><rect x="696" y="125" width="224" height="46" fill="#e4e8ed"/><text x="808.0" y="157.5" text-anchor="middle" fill="#9aa2ad" font-weight="400" font-size="25">0</text><rect x="928" y="125" width="224" height="46" fill="#e4e8ed"/><text x="1040.0" y="157.5" text-anchor="middle" fill="#1d2430" font-weight="700" font-size="25">1</text><text x="0" y="209.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">kalem</text><rect x="232" y="178" width="224" height="46" fill="#e4e8ed"/><text x="344.0" y="210.5" text-anchor="middle" fill="#9aa2ad" font-weight="400" font-size="25">0</text><rect x="464" y="178" width="224" height="46" fill="#e4e8ed"/><text x="576.0" y="210.5" text-anchor="middle" fill="#9aa2ad" font-weight="400" font-size="25">0</text><rect x="696" y="178" width="224" height="46" fill="#1a7f42"/><text x="808.0" y="210.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="28">80</text><rect x="928" y="178" width="224" height="46" fill="#e4e8ed"/><text x="1040.0" y="210.5" text-anchor="middle" fill="#9aa2ad" font-weight="400" font-size="25">0</text><text x="0" y="262.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">diğer</text><rect x="232" y="231" width="224" height="46" fill="#e4e8ed"/><text x="344.0" y="263.5" text-anchor="middle" fill="#9aa2ad" font-weight="400" font-size="25">0</text><rect x="464" y="231" width="224" height="46" fill="#e4e8ed"/><text x="576.0" y="263.5" text-anchor="middle" fill="#1d2430" font-weight="700" font-size="25">5</text><rect x="696" y="231" width="224" height="46" fill="#e4e8ed"/><text x="808.0" y="263.5" text-anchor="middle" fill="#9aa2ad" font-weight="400" font-size="25">0</text><rect x="928" y="231" width="224" height="46" fill="#1a7f42"/><text x="1040.0" y="263.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="28">75</text></svg>
+<p style="font-size:24px;margin-top:24px">Tablo satır satır okunur. Örneğin ilk satırda, 80 fare fotoğrafının 78'i fare, 2'si diğer olarak tahmin edilmiştir. Yeşil kutular doğru, gri kutulardaki sayılar yanlış tahminlerdir.</p>
 <div class="no">5</div></section>
 
-<section><div class="konu">Süre ölçümleri ve ödünleşim</div>
+<section>
 <h2>Tepki ve sınıflandırma süreleri</h2>
-<div class="iki" style="grid-template-columns:400px 1fr;gap:56px">
-<div><div class="buyuk">208 ms</div><p style="margin-top:6px">Farenin görünmesinden LED'in yanmasına kadar geçen süre (ortanca). En uzun ölçüm 259 ms.</p>
-<h3 style="margin-top:22px">Ölçüm yöntemi</h3><p>Ağır çekim video, 10 tekrar</p>
-<h3 style="margin-top:22px">En büyük bileşen</h3><p>Art arda 3 karenin beklenmesi, yaklaşık 150 ms</p></div>
-<div><h3>İş parçacığı sayısına göre sınıflandırma süresi</h3>
-<div class="cub" style="margin-top:8px"><span>1 iş parçacığı</span><div><i style="width:354px"></i>117,9 ms <span class="k">p95 118,3</span></div>
-<span>2 iş parçacığı</span><div><i style="width:205px"></i>68,2 ms <span class="k">p95 68,5</span></div>
-<span><b>4 iş parçacığı</b></span><div><i class="v" style="width:150px"></i><b>50,1 ms</b> <span class="k">p95 50,4</span></div></div>
-<h3 style="margin-top:26px">Görüntü boyutuna göre süre ve doğruluk ödünleşimi</h3>
-<div class="cub" style="margin-top:8px"><span><b>224×224</b></span><div><i class="v" style="width:150px"></i><b>50,1 ms</b> <span class="k">79/80 doğru</span></div>
-<span>192×192</span><div><i style="width:109px"></i>36,2 ms <span class="k">79/80 doğru</span></div>
-<span>160×160</span><div><i style="width:78px"></i>26,0 ms <span class="k">78/80 doğru</span></div>
-<span>128×128</span><div><i style="width:49px"></i>16,3 ms <span class="k">78/80 doğru</span></div></div>
-<p style="margin-top:14px;font-size:20px">Koyu mavi: kullanılan ayar</p></div></div>
-<dl><div><dt>Ortanca</dt><dd>Sıralanmış ölçümlerin ortasındaki değer.</dd></div>
-<div><dt>p95</dt><dd>Ölçümlerin %95'inin aşmadığı değer.</dd></div>
-<div><dt>İş parçacığı</dt><dd>Bir programın eş zamanlı yürütülebilen bölümü.</dd></div>
-<div><dt>Ödünleşim</dt><dd>Bir ölçütü iyileştirirken diğerinden ödün verme.</dd></div></dl>
+<div class="duz">
+<p>Farenin görünmesinden LED'in yanmasına kadar geçen süre, ağır çekim videoyla 10 kez ölçüldü. <b>Ortanca (median)</b> süre 208 milisaniye, yani yaklaşık 0,2 saniyedir. En uzun ölçüm 259 milisaniyedir.</p>
+<p>Raspberry Pi bir görüntüyü yaklaşık 50 milisaniyede sınıflandırır. Bu sürenin kısaltılıp kısaltılamayacağını görmek için modele daha küçük görüntüler verildi. Küçük görüntü daha hızlı işlenir, ancak ayrıntı azaldığı için doğruluk düşebilir. Bu duruma <b>ödünleşim (trade-off)</b> denir.</p>
+<p>Aşağıdaki grafik, denenen dört görüntü boyutunun sonuçlarını gösterir.</p></div>
+<svg viewBox="0 0 1152 220" width="1152" height="220" font-family="Helvetica Neue,Helvetica,Arial" style="flex:none;margin-top:26px"><text x="0" y="20" text-anchor="start" fill="#5a6472" font-weight="400" font-size="21">görüntü boyutu</text><text x="232" y="20" text-anchor="start" fill="#5a6472" font-weight="400" font-size="21">sınıflandırma süresi</text><text x="1152" y="20" text-anchor="end" fill="#5a6472" font-weight="400" font-size="21">doğru tahmin</text><text x="0" y="64.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">224×224</text><rect x="232" y="36" width="521" height="40" fill="#2a6fdb"/><text x="767" y="64.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">50,1 ms</text><text x="1152" y="64.5" text-anchor="end" fill="#1d2430" font-weight="400" font-size="24">79 / 80</text><text x="0" y="112.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">192×192</text><rect x="232" y="84" width="376" height="40" fill="#a9c4ee"/><text x="622" y="112.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">36,2 ms</text><text x="1152" y="112.5" text-anchor="end" fill="#1d2430" font-weight="400" font-size="24">79 / 80</text><text x="0" y="160.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">160×160</text><rect x="232" y="132" width="270" height="40" fill="#a9c4ee"/><text x="516" y="160.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">26,0 ms</text><text x="1152" y="160.5" text-anchor="end" fill="#1d2430" font-weight="400" font-size="24">78 / 80</text><text x="0" y="208.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">128×128</text><rect x="232" y="180" width="170" height="40" fill="#a9c4ee"/><text x="416" y="208.5" text-anchor="start" fill="#1d2430" font-weight="400" font-size="24">16,3 ms</text><text x="1152" y="208.5" text-anchor="end" fill="#1d2430" font-weight="400" font-size="24">78 / 80</text></svg>
+<p style="font-size:24px;margin-top:24px">Örneğin 128×128 boyutunda süre 50,1 milisaniyeden 16,3 milisaniyeye iner, doğru tahmin sayısı 79'dan 78'e düşer. Model 224×224 boyutuyla eğitildiği için sistemde koyu mavi ile gösterilen bu boyut kullanıldı.</p>
 <div class="no">6</div></section>
 
-<section><div class="konu">Karşılaşılan sorunlar</div>
-<h2>LED'in gereksiz yanıp sönmesi</h2>
-<div class="iki" style="grid-template-columns:1fr 560px;gap:44px">
-<div><h3>Sorun</h3><p>Tek eşik kullanılan ilk sürümde, fare görüntüdeyken LED 26 saniyede 8 kez yanıp söndü.</p>
-<h3 style="margin-top:9px">Çözüm</h3>
-<ul><li><b>Yanma:</b> art arda 3 karede olasılık en az %80</li><li><b>Sönme:</b> art arda 8 karede olasılık %50'nin altında</li><li>Diğer durumlarda LED'in durumu değişmez.</li></ul>
-<h3 style="margin-top:9px">Sonuç</h3><p>LED 18 saniye kesintisiz yandı, yalnızca fare elle çevrilirken bir kez söndü.</p></div>
-<div><img src="sekiller/canli_sunum.png" style="width:560px"></div></div>
-<h3 style="margin-top:8px">Karşılaşılan diğer sorunlar</h3>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px"><p style="font-size:20px"><b>Telefonun fare sanılması</b><br>Telefon, "diğer" sınıfına eklendi.</p>
-<p style="font-size:20px"><b>Döndürülen farenin tanınmaması</b><br>Döndürülmüş görüntülerle eğitildi.</p>
-<p style="font-size:20px"><b>ESP32 bağlantısının kesilmesi</b><br>Otomatik yeniden bağlanma eklendi.</p></div>
-<dl><div><dt>Kare</dt><dd>Kameradan alınan tek bir görüntü. Saniyede yaklaşık 13 kare işlenir.</dd></div>
-<div><dt>Eşik</dt><dd>Kararın değişmesi için gereken olasılık sınırı.</dd></div>
-<div><dt>Histerezis</dt><dd>Açma ve kapama için farklı eşik kullanılması.</dd></div></dl>
+<section>
+<h2>Karşılaşılan sorunlar</h2>
+<div class="duz">
+<p>İlk denemede fare kameranın önündeyken LED, 26 saniyede 8 kez gereksiz yere yanıp söndü.</p>
+<p>Çözüm için iki ayrı eşik belirlendi. Fare olasılığı %80'e ulaşınca LED yanar, bir süre %50'nin altında kalırsa söner. Bu yönteme <b>histerezis (hysteresis)</b> denir.</p></div>
+<img src="sekiller/canli_sunum.png" style="width:1152px;margin-top:20px">
+<div class="yan"><div class="duz">
+<p>Çözümden sonra LED, 18 saniye boyunca kesintisiz yandı.</p>
+<p>Diğer bir sorun, telefonun fare sanılmasıydı. Telefon "diğer" sınıfına eklenerek bu sorun çözüldü.</p></div>
+<div><svg width="172" height="150" viewBox="171 56 330 288"><image href="../veri/fare/t3_09.jpg" width="640" height="480"/></svg><svg width="172" height="150" viewBox="163 46 330 288"><image href="../veri/diger/t3_08.jpg" width="640" height="480"/></svg></div></div>
 <div class="no">7</div></section>
 
-<section class="genis"><div class="konu">Sonuç</div>
+<section>
 <h2>Elde edilen sonuçlar</h2>
-<table style="margin-top:14px">
-<tr><td style="width:270px"><b>Nesne tanıma</b></td><td>LED farede yanıyor, denenen diğer nesnelerde sönük kalıyor.</td></tr>
-<tr><td><b>Doğruluk</b></td><td>Çapraz doğrulamada %97,2</td></tr>
-<tr><td><b>Tepki süresi</b></td><td>Ortanca 208 ms</td></tr>
-<tr><td><b>Çevrimdışı çalışma</b></td><td>Sınıflandırma tamamen Raspberry Pi üzerinde yapılıyor.</td></tr>
-<tr><td><b>Otomatik başlatma</b></td><td>Program, systemd servisi olarak Pi açıldığında başlıyor.</td></tr>
-<tr><td><b>Yeniden bağlanma</b></td><td>Kesilen ESP32 bağlantısı kendiliğinden yeniden kuruluyor.</td></tr></table>
+<div class="duz">
+<p>Projenin hedefine ulaşıldı. Raspberry Pi, kameranın gördüğü nesneyi internet bağlantısı olmadan sınıflandırır. Fare algılandığında LED yanar, denenen diğer nesnelerde sönük kalır.</p>
+<p>Fotoğrafların %97,2'si doğru sınıflandırıldı. LED, fare göründükten yaklaşık 0,2 saniye sonra yandı.</p>
+<p>Program, Raspberry Pi açılınca kendiliğinden başlar ve kesilen ESP32 bağlantısını yeniden kurar.</p></div>
+<div class="sonuc"><svg class="foto" width="570" height="318" viewBox="60 14 1220 680"><image href="sekiller/sonuc_yanik.jpg" width="1280" height="720"/><g class="dis"><path d="M1073 94V225"/><circle cx="1073" cy="252" r="27"/></g><g class="ic"><path d="M1073 94V225"/><circle cx="1073" cy="252" r="27"/></g><rect x="936" y="32" width="274" height="66"/><text x="1073" y="82">LED yanık</text><rect x="157" y="88" width="130" height="66"/><text x="222" y="138">fare</text></svg><svg class="foto" width="570" height="318" viewBox="0 3 1220 680"><image href="sekiller/sonuc_sonuk.jpg" width="1280" height="720"/><g class="dis"><path d="M984 83V215"/><circle cx="984" cy="242" r="27"/></g><g class="ic"><path d="M984 83V215"/><circle cx="984" cy="242" r="27"/></g><rect x="837" y="21" width="294" height="66"/><text x="984" y="71">LED sönük</text><rect x="53" y="120" width="304" height="120"/><text x="205" y="170">fare kâğıtla</text><text x="205" y="224">kapatıldı</text></svg></div>
 <div class="no">8</div></section></html>
