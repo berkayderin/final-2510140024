@@ -42,10 +42,16 @@ cd final-2510140024/pi && ./kur.sh
 |---|---|
 | `esp32/` | ESP32-S3 yazılımı (vize projesindeki, değişmedi) |
 | `pi/` | Raspberry Pi programları |
-| `model/` | Hazır MobileNetV2 (`mobilenetv2-12.onnx`) ve ImageNet sınıf adları |
+| `model/` | Eğitilen model (`model.onnx`) ve sınıf adları (`etiketler.json`); hazır MobileNetV2 (`mobilenetv2-12.onnx`) ve ImageNet sınıf adları (`synset.txt`) |
 | `veri/` | Çekilen fotoğraflar ve `kayit_defteri.csv` (4 tur, sınıf başına 80 fotoğraf) |
 | `deney/` | Başarı tabloları ve süre ölçümleri |
 | `rapor/` | Rapor ve sunum |
+
+Yönergedeki yapıdan farklar:
+
+- `pi/goruntu.py`, yönergedeki `ozellik.py` dosyasının karşılığıdır. Veri sensör ölçümü değil görüntü olduğu için ön işleme buradadır. Eğitim, test ve canlı çalışma aynı `on_isle` fonksiyonunu kullanır.
+- `veri/` klasöründe CSV yerine JPG fotoğraflar vardır.
+- Pi'deki süre ölçümü `pi/olc.py` ile yapılır, sonuçları `deney/` klasörüne yazılır.
 
 ## Fotoğraf toplama
 
