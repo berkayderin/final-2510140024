@@ -35,6 +35,9 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 /* 3. slayt */
 .veri{grid-template-columns:544px 1fr;gap:60px;align-items:center}.veri img{width:544px}
 .veri p,.veri td{font-size:24px}.veri td{padding:14px 12px 14px 0}.veri table{margin:30px 0 34px}.veri p+p{margin-top:16px}
+/* 4. slayt */
+.adim{display:grid;grid-template-columns:232px 288px 240px 1fr;gap:34px;margin-top:26px}.adim h3{font-size:24px}
+.not{margin-top:auto;margin-bottom:22px;border-top:2px solid #1d2430;padding-top:16px;font-size:23px}
 /* çubuklar */
 .cub{display:grid;grid-template-columns:max-content 1fr;gap:9px 14px;align-items:center;font-size:20px}
 .cub div{display:flex;align-items:center;gap:10px;white-space:nowrap}
@@ -58,7 +61,7 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <div class="no">1</div></section>
 
 <section><div class="konu">Mimari ve bağlantı</div>
-<h2>Raspberry Pi görüntüyü sınıflandırır, ESP32 LED'i kontrol eder</h2>
+<h2>Sistemin yapısı</h2>
 <svg viewBox="0 0 1152 262" width="1152" height="262" font-family="Helvetica Neue,Helvetica,Arial" fill="#1d2430" style="flex:none">
 <defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2430"/></marker></defs>
 <g fill="#fff" stroke="#1d2430" stroke-width="2"><rect x="1" y="5" width="188" height="238" rx="8"/><rect x="294" y="5" width="252" height="238" rx="8" stroke="#2a6fdb"/><rect x="800" y="5" width="184" height="238" rx="8"/></g>
@@ -78,9 +81,9 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <div class="no">2</div></section>
 
 <section><div class="konu">Veri toplama planı</div>
-<h2>320 fotoğraflık veri kümesi dört turda oluşturuldu</h2>
+<h2>Fotoğraf veri kümesi</h2>
 <div class="iki veri"><img src="sekiller/ornekler.png">
-<div><p>Her turda, her sınıftan 20 fotoğraf çekildi. Nesnelerin konumu ve açısı değiştirildi.</p>
+<div><p>Toplam 320 fotoğraf çekildi. Her turda her sınıftan 20 fotoğraf var. Nesnelerin konumu ve açısı değiştirildi.</p>
 <table><tr><th>Tur</th><th>Ortam</th><th>Kullanım</th></tr>
 <tr><td>1 ve 2</td><td>ahşap zemin, oda ışığı</td><td>eğitim</td></tr>
 <tr><td>3</td><td>halı, oda ışığı</td><td>eğitim</td></tr>
@@ -90,70 +93,32 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <div class="no">3</div></section>
 
 <section><div class="konu">Özellikler ve model</div>
-<h2>MobileNetV2, transfer öğrenme ile dört sınıfa uyarlandı</h2>
-<svg viewBox="0 36 1152 326" width="1152" height="326" font-family="Helvetica Neue,Helvetica,Arial" fill="#1d2430" style="flex:none;margin-top:14px">
-<svg x="0" y="65" width="210" height="210" viewBox="110 30 420 420"><image href="../veri/fare/t4_01.jpg" width="640" height="480"/></svg>
-<path d="M218 170H284" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><path d="M484 170H586" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/>
-<rect x="296" y="75.0" width="24" height="190" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<rect x="332" y="91.0" width="24" height="158" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<rect x="368" y="106.0" width="24" height="128" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<rect x="404" y="120.0" width="24" height="100" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<rect x="440" y="132.0" width="24" height="76" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<path d="M619 86L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 86L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 86L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 86L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 114L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 114L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 114L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 114L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 142L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 142L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 142L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 142L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 170L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 170L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 170L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 170L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 198L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 198L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 198L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 198L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 254L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 254L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 254L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<path d="M619 254L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
-<circle cx="610" cy="86" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
-<circle cx="610" cy="114" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
-<circle cx="610" cy="142" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
-<circle cx="610" cy="170" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
-<circle cx="610" cy="198" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
-<circle cx="610" cy="254" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
-<circle cx="610" cy="220" r="1.8" fill="#1d2430"/>
-<circle cx="610" cy="226" r="1.8" fill="#1d2430"/>
-<circle cx="610" cy="232" r="1.8" fill="#1d2430"/>
-<circle cx="790" cy="89" r="13" fill="#2a6fdb" stroke="#2a6fdb" stroke-width="2.5"/>
-<text x="820" y="97" font-size="24" font-weight="700">fare</text>
-<rect x="908" y="77" width="156.8" height="24" rx="3" fill="#2a6fdb"/>
-<text x="1074.8" y="97" font-size="24" font-weight="700">%98</text>
-<circle cx="790" cy="143" r="13" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
-<text x="820" y="151" font-size="24" font-weight="400">saat</text>
-<text x="908" y="151" font-size="24" font-weight="400">%0</text>
-<circle cx="790" cy="197" r="13" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
-<text x="820" y="205" font-size="24" font-weight="400">kalem</text>
-<text x="908" y="205" font-size="24" font-weight="400">%0</text>
-<circle cx="790" cy="251" r="13" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
-<text x="820" y="259" font-size="24" font-weight="400">diğer</text>
-<rect x="908" y="239" width="3.2" height="24" rx="3" fill="#a9c4ee"/>
-<text x="921.2" y="259" font-size="24" font-weight="400">%2</text>
-<g text-anchor="middle"><text x="105" y="318" font-size="24" font-weight="700" fill="#1d2430">Görüntü</text><text x="105" y="350" font-size="20" fill="#5a6472">224×224 piksel</text><text x="380" y="318" font-size="24" font-weight="700" fill="#1d2430">MobileNetV2</text><text x="380" y="350" font-size="20" fill="#5a6472">hazır katmanlar</text><text x="610" y="318" font-size="24" font-weight="700" fill="#1d2430">1280 özellik</text><text x="610" y="350" font-size="20" fill="#5a6472">kenar, şekil, doku</text></g>
-<text x="777" y="318" font-size="24" font-weight="700" fill="#2a6fdb">Son katman</text><text x="777" y="350" font-size="20" fill="#5a6472">yalnızca bu katman eğitildi</text></svg>
-<h3 style="margin-top:52px">Neden transfer öğrenme?</h3>
-<p style="font-size:24px;max-width:1090px">Veri kümesi, bir ağı sıfırdan eğitmek için küçüktür. Transfer öğrenme sayesinde, bir milyondan fazla görüntüyle eğitilmiş hazır katmanlar bu projede yeniden kullanıldı.</p>
+<h2>Kullanılan model: MobileNetV2</h2>
+<svg viewBox="0 0 1152 216" width="1152" height="216" font-family="Helvetica Neue,Helvetica,Arial" fill="#1d2430" style="flex:none;margin-top:12px">
+<svg x="0" y="8" width="200" height="200" viewBox="110 30 420 420"><image href="../veri/fare/t4_01.jpg" width="640" height="480"/></svg>
+<path d="M212 108H302" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><path d="M486 108H630" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><path d="M808 108H888" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/>
+<rect x="318" y="23.0" width="22" height="170" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<rect x="351" y="37.0" width="22" height="142" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<rect x="384" y="50.0" width="22" height="116" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<rect x="417" y="62.0" width="22" height="92" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<rect x="450" y="73.0" width="22" height="70" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<text x="906" y="50" font-size="24" font-weight="700">fare</text><text x="1101.9" y="50" font-size="24" font-weight="700">%98</text>
+<rect x="990" y="31" width="102.9" height="22" rx="3" fill="#2a6fdb"/>
+<text x="906" y="94" font-size="24" font-weight="400">saat</text><text x="990" y="94" font-size="24" font-weight="400">%0</text>
+<text x="906" y="138" font-size="24" font-weight="400">kalem</text><text x="990" y="138" font-size="24" font-weight="400">%0</text>
+<text x="906" y="182" font-size="24" font-weight="400">diğer</text><text x="1002" y="182" font-size="24" font-weight="400">%2</text>
+<rect x="990" y="163" width="3" height="22" rx="3" fill="#a9c4ee"/>
+<rect x="636" y="52" width="168" height="112" rx="8" fill="#eef4fd" stroke="#2a6fdb" stroke-width="2.5"/>
+<g text-anchor="middle"><text x="720" y="117" font-size="25" font-weight="700" fill="#2a6fdb">Son katman</text><text x="556" y="94" font-size="20">1280 özellik</text></g></svg>
+<div class="adim"><div><h3>1. Görüntü</h3><p>Kameradan alınır ve 224×224 piksele küçültülür.</p></div>
+<div><h3>2. MobileNetV2</h3><p>Hazır bir yapay zekâ modelidir. Görüntüdeki şekil ve dokuları sayılara çevirir. Bu sayılara <b>özellik</b> denir.</p></div>
+<div><h3 class="d">3. Son katman</h3><p>Kendi fotoğraflarımla eğitildi. Özelliklere bakarak her sınıfın olasılığını hesaplar.</p></div>
+<div><h3>4. Sonuç</h3><p>Olasılığı en yüksek olan sınıf seçilir. Burada sonuç fare.</p></div></div>
+<p class="not"><b>Transfer öğrenme:</b> Hazır bir modelin yeni bir iş için kullanılmasıdır. Eldeki fotoğraflar bir modeli sıfırdan eğitmeye yetmediği için bu yöntem seçildi.</p>
 <div class="no">4</div></section>
 
 <section class="genis"><div class="konu">Model başarısı</div>
-<h2>Çapraz doğrulamada 320 fotoğrafın 311'i doğru sınıflandırıldı</h2>
+<h2>Test sonuçları</h2>
 <div class="iki" style="grid-template-columns:1.32fr 1fr;gap:50px">
 <div><table><tr><th style="border:0"></th><th colspan="4" style="text-align:right;border:0;padding-bottom:0">Tahmin edilen sınıf</th><th style="border:0"></th><th style="border:0"></th></tr>
 <tr><th>Gerçek sınıf</th><th class="s">fare</th><th class="s">saat</th><th class="s">kalem</th><th class="s">diğer</th><th class="s">Precision</th><th class="s">Recall</th></tr>
@@ -161,7 +126,7 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <tr><td>saat</td><td class="s">1</td><td class="s d">78</td><td class="s">0</td><td class="s">1</td><td class="s">0,940</td><td class="s">0,975</td></tr>
 <tr><td>kalem</td><td class="s">0</td><td class="s">0</td><td class="s d">80</td><td class="s">0</td><td class="s">1,000</td><td class="s">1,000</td></tr>
 <tr><td>diğer</td><td class="s">0</td><td class="s">5</td><td class="s">0</td><td class="s d">75</td><td class="s">0,962</td><td class="s">0,938</td></tr></table></div>
-<div><div class="buyuk">%97,2</div><p style="margin-top:6px">Çapraz doğrulamadaki genel doğruluk.</p>
+<div><div class="buyuk">%97,2</div><p style="margin-top:6px">Çapraz doğrulamada 320 fotoğrafın 311'i doğru sınıflandırıldı.</p>
 <div class="buyuk" style="margin-top:30px">79 / 80</div><p style="margin-top:6px">Pi'de çalışan modelin 4. turdaki sonucu. Bu turun ışık koşulu eğitim verisinde yoktu.</p></div></div>
 <dl><div><dt>Karışıklık matrisi</dt><dd>Gerçek ve tahmin edilen sınıfları karşılaştıran tablo. Mavi değerler doğru tahminlerdir.</dd></div>
 <div><dt>Precision</dt><dd>Bir sınıf için yapılan tahminlerin doğru olma oranı. Fare: 78/79.</dd></div>
@@ -170,7 +135,7 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <div class="no">5</div></section>
 
 <section><div class="konu">Süre ölçümleri ve ödünleşim</div>
-<h2>Sistem yaklaşık 0,2 saniyede tepki veriyor</h2>
+<h2>Tepki ve sınıflandırma süreleri</h2>
 <div class="iki" style="grid-template-columns:400px 1fr;gap:56px">
 <div><div class="buyuk">208 ms</div><p style="margin-top:6px">Farenin görünmesinden LED'in yanmasına kadar geçen süre (ortanca). En uzun ölçüm 259 ms.</p>
 <h3 style="margin-top:22px">Ölçüm yöntemi</h3><p>Ağır çekim video, 10 tekrar</p>
@@ -192,7 +157,7 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <div class="no">6</div></section>
 
 <section><div class="konu">Karşılaşılan sorunlar</div>
-<h2>LED'in gereksiz yanıp sönmesi çift eşik kullanılarak azaltıldı</h2>
+<h2>LED'in gereksiz yanıp sönmesi</h2>
 <div class="iki" style="grid-template-columns:1fr 560px;gap:44px">
 <div><h3>Sorun</h3><p>Tek eşik kullanılan ilk sürümde, fare görüntüdeyken LED 26 saniyede 8 kez yanıp söndü.</p>
 <h3 style="margin-top:9px">Çözüm</h3>
@@ -209,7 +174,7 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <div class="no">7</div></section>
 
 <section class="genis"><div class="konu">Sonuç</div>
-<h2>Sistem hedeflenen işlevleri yerine getiriyor</h2>
+<h2>Elde edilen sonuçlar</h2>
 <table style="margin-top:14px">
 <tr><td style="width:270px"><b>Nesne tanıma</b></td><td>LED farede yanıyor, denenen diğer nesnelerde sönük kalıyor.</td></tr>
 <tr><td><b>Doğruluk</b></td><td>Çapraz doğrulamada %97,2</td></tr>
