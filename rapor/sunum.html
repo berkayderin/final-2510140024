@@ -35,9 +35,6 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 /* 3. slayt */
 .veri{grid-template-columns:544px 1fr;gap:60px;align-items:center}.veri img{width:544px}
 .veri p,.veri td{font-size:24px}.veri td{padding:14px 12px 14px 0}.veri table{margin:30px 0 34px}.veri p+p{margin-top:16px}
-/* 4. slayt */
-.adim{display:grid;grid-template-columns:232px 288px 240px 1fr;gap:34px;margin-top:26px}.adim h3{font-size:24px}
-.not{margin-top:auto;margin-bottom:22px;border-top:2px solid #1d2430;padding-top:16px;font-size:23px}
 /* çubuklar */
 .cub{display:grid;grid-template-columns:max-content 1fr;gap:9px 14px;align-items:center;font-size:20px}
 .cub div{display:flex;align-items:center;gap:10px;white-space:nowrap}
@@ -94,27 +91,24 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 
 <section><div class="konu">Özellikler ve model</div>
 <h2>Kullanılan model: MobileNetV2</h2>
-<svg viewBox="0 0 1152 216" width="1152" height="216" font-family="Helvetica Neue,Helvetica,Arial" fill="#1d2430" style="flex:none;margin-top:12px">
-<svg x="0" y="8" width="200" height="200" viewBox="110 30 420 420"><image href="../veri/fare/t4_01.jpg" width="640" height="480"/></svg>
-<path d="M212 108H302" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><path d="M486 108H630" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><path d="M808 108H888" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/>
-<rect x="318" y="23.0" width="22" height="170" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<rect x="351" y="37.0" width="22" height="142" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<rect x="384" y="50.0" width="22" height="116" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<rect x="417" y="62.0" width="22" height="92" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<rect x="450" y="73.0" width="22" height="70" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
-<text x="906" y="50" font-size="24" font-weight="700">fare</text><text x="1101.9" y="50" font-size="24" font-weight="700">%98</text>
-<rect x="990" y="31" width="102.9" height="22" rx="3" fill="#2a6fdb"/>
-<text x="906" y="94" font-size="24" font-weight="400">saat</text><text x="990" y="94" font-size="24" font-weight="400">%0</text>
-<text x="906" y="138" font-size="24" font-weight="400">kalem</text><text x="990" y="138" font-size="24" font-weight="400">%0</text>
-<text x="906" y="182" font-size="24" font-weight="400">diğer</text><text x="1002" y="182" font-size="24" font-weight="400">%2</text>
-<rect x="990" y="163" width="3" height="22" rx="3" fill="#a9c4ee"/>
-<rect x="636" y="52" width="168" height="112" rx="8" fill="#eef4fd" stroke="#2a6fdb" stroke-width="2.5"/>
-<g text-anchor="middle"><text x="720" y="117" font-size="25" font-weight="700" fill="#2a6fdb">Son katman</text><text x="556" y="94" font-size="20">1280 özellik</text></g></svg>
-<div class="adim"><div><h3>1. Görüntü</h3><p>Kameradan alınır ve 224×224 piksele küçültülür.</p></div>
-<div><h3>2. MobileNetV2</h3><p>Hazır bir yapay zekâ modelidir. Görüntüdeki şekil ve dokuları sayılara çevirir. Bu sayılara <b>özellik</b> denir.</p></div>
-<div><h3 class="d">3. Son katman</h3><p>Kendi fotoğraflarımla eğitildi. Özelliklere bakarak her sınıfın olasılığını hesaplar.</p></div>
-<div><h3>4. Sonuç</h3><p>Olasılığı en yüksek olan sınıf seçilir. Burada sonuç fare.</p></div></div>
-<p class="not"><b>Transfer öğrenme:</b> Hazır bir modelin yeni bir iş için kullanılmasıdır. Eldeki fotoğraflar bir modeli sıfırdan eğitmeye yetmediği için bu yöntem seçildi.</p>
+<p style="font-size:24px">MobileNetV2, bir milyondan fazla fotoğrafla eğitilmiş hazır bir modeldir. Katmanları sırayla çalışır, sonucu son katman verir.</p>
+<svg viewBox="0 0 1152 284" width="1152" height="284" font-family="Helvetica Neue,Helvetica,Arial" fill="#1d2430" style="flex:none;margin-top:28px">
+<text x="0" y="58" font-size="25" font-weight="700" fill="#1d2430">Hazır model</text>
+<path d="M172 50H282" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><text x="224" y="38" font-size="20" text-anchor="middle">görüntü</text>
+<rect x="288" y="2" width="352" height="96" rx="8" fill="#eceff3" stroke="#1d2430" stroke-width="2"/>
+<g text-anchor="middle"><text x="464" y="44" font-size="25" font-weight="700">Önceki katmanlar</text><text x="464" y="74" font-size="20">özellik çıkarır: kenar, şekil, doku</text></g>
+<path d="M642 50H708" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><rect x="714" y="2" width="222" height="96" rx="8" fill="#eceff3" stroke="#1d2430" stroke-width="2.5"/>
+<g text-anchor="middle"><text x="825" y="44" font-size="25" font-weight="700" fill="#1d2430">Son katman</text><text x="825" y="74" font-size="20">1000 sınıf</text></g>
+<path d="M938 50H1000" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><text x="1012" y="44" font-size="22">kedi, muz,</text><text x="1012" y="74" font-size="22">otobüs, ...</text>
+<path d="M464 104V178" stroke="#1d2430" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#u)"/><text x="480" y="146" font-size="20" fill="#1d2430">aynen kullanıldı</text><path d="M825 104V178" stroke="#2a6fdb" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#u)"/><text x="841" y="146" font-size="20" fill="#2a6fdb">yenisi eğitildi</text>
+<text x="0" y="240" font-size="25" font-weight="700" fill="#2a6fdb">Bu proje</text>
+<path d="M172 232H282" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><text x="224" y="220" font-size="20" text-anchor="middle">görüntü</text>
+<rect x="288" y="184" width="352" height="96" rx="8" fill="#eceff3" stroke="#1d2430" stroke-width="2"/>
+<g text-anchor="middle"><text x="464" y="226" font-size="25" font-weight="700">Önceki katmanlar</text><text x="464" y="256" font-size="20">özellik çıkarır: kenar, şekil, doku</text></g>
+<path d="M642 232H708" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><rect x="714" y="184" width="222" height="96" rx="8" fill="#eef4fd" stroke="#2a6fdb" stroke-width="2.5"/>
+<g text-anchor="middle"><text x="825" y="226" font-size="25" font-weight="700" fill="#2a6fdb">Yeni son katman</text><text x="825" y="256" font-size="20">4 sınıf</text></g>
+<path d="M938 232H1000" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><text x="1012" y="226" font-size="22">fare, saat,</text><text x="1012" y="256" font-size="22">kalem, diğer</text></svg>
+<p style="font-size:24px;margin-top:30px">Hazır modelin sınıfları arasında kurşun kalem ve akrepli kol saati yoktur. Bu yüzden son katman kendi fotoğraflarımla yeniden eğitildi. Bu yönteme <b>transfer öğrenme</b> denir.</p>
 <div class="no">4</div></section>
 
 <section class="genis"><div class="konu">Model başarısı</div>
