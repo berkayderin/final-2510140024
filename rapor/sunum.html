@@ -24,11 +24,9 @@ img{display:block;max-width:100%}
 dl{margin-top:auto;border-top:2px solid #1d2430;padding-top:12px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:34px}
 dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;line-height:1.36;color:#3b4452}
 /* 1. slayt */
-.dort{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:30px}
-.dort img{width:100%;height:232px;object-fit:cover}
-.dort div{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:22px}
-.led{width:26px;height:26px;border-radius:50%;border:2px solid #9aa2ad;background:#e8ebef;flex:none}
-.led.y{background:#e5302c;border-color:#e5302c;box-shadow:0 0 14px 5px rgba(229,48,44,.45)}
+.kapak{display:grid;grid-template-columns:1fr 672px;gap:48px;margin-top:34px}
+.kapak figure{margin:0}.kapak svg{display:block}
+.kapak figcaption{font-size:18px;color:#5a6472;margin-top:8px}
 /* 4. slayt */
 .akis{display:grid;grid-template-columns:196px 34px 1fr 34px 1fr 34px 1fr;gap:12px;align-items:center}
 .akis .ok{font-size:34px;color:#5a6472;text-align:center}
@@ -44,17 +42,16 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 </style>
 
 <section>
-<h1 style="margin-top:10px">Kamera ile Nesne Tanıma ve LED Kontrolü</h1>
-<p style="margin-top:18px;max-width:1120px;font-size:24px">Kameradan alınan görüntü Raspberry Pi üzerinde sınıflandırılır. Hedef nesne olan bilgisayar faresi algılandığında ESP32'ye bağlı LED yanar.</p>
-<div class="dort">
-<figure style="margin:0"><img src="../veri/fare/t1_01.jpg"><div><span class="led y"></span><span><b>Fare:</b> LED yanar</span></div></figure>
-<figure style="margin:0"><img src="../veri/saat/t4_09.jpg"><div><span class="led"></span><span><b>Kol saati:</b> LED sönük</span></div></figure>
-<figure style="margin:0"><img src="../veri/kalem/t1_01.jpg"><div><span class="led"></span><span><b>Kalem:</b> LED sönük</span></div></figure>
-<figure style="margin:0"><img src="../veri/diger/t3_06.jpg"><div><span class="led"></span><span><b>Diğer:</b> LED sönük</span></div></figure>
-</div>
-<p style="margin-top:26px"><b>Problem:</b> Görüntünün uzak bir sunucuda işlenmesi internet bağlantısı gerektirir ve gecikmeyi artırır.</p>
-<p style="margin-top:8px"><b>Hedef:</b> Sınıflandırmayı doğrudan kart üzerinde, hızlı ve doğru biçimde yapmak.</p>
-<p class="k" style="margin-top:auto;font-size:20px">Berkay Derin, 2510140024 · İleri Gömülü Sistemler Final Projesi · F2: Kamera ile görüntü sınıflandırma</p>
+<h1>Kamera ile Nesne Tanıma ve LED Kontrolü</h1>
+<p class="k" style="margin-top:10px;font-size:24px">İleri Gömülü Sistemler, Final Projesi (F2)</p>
+<div class="kapak">
+<div><h3>Problem ve hedef</h3>
+<p>Görüntüyü uzak bir sunucuda işlemek internet bağlantısı gerektirir ve gecikmeyi artırır. Bu projede görüntü doğrudan Raspberry Pi üzerinde sınıflandırıldı.</p>
+<p style="margin-top:14px">Kamera bilgisayar faresini gördüğünde ESP32'ye bağlı LED yanar. Kol saati, kalem ve diğer nesnelerde sönük kalır.</p></div>
+<figure><svg viewBox="0 0 1280 720" width="672" height="378"><image href="sekiller/duzenek.jpg" width="1280" height="720"/>
+<path d="M1040 252V92" stroke="#1d2430" stroke-width="4"/><text x="1040" y="78" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial" font-size="40" font-weight="700" fill="#1d2430">LED</text></svg>
+<figcaption>Proje düzeneği. Fare kameranın önünde olduğu için LED yanıyor.</figcaption></figure></div>
+<p style="margin-top:auto"><b>Berkay Derin</b>, 2510140024<br>Burdur Mehmet Akif Ersoy Üniversitesi<br><span class="k">Dersin öğretim üyesi: Dr. Murat Sürücü</span></p>
 <div class="no">1</div></section>
 
 <section><h2>Raspberry Pi görüntüyü sınıflandırır, ESP32 LED'i kontrol eder</h2>
