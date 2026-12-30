@@ -35,6 +35,10 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 /* 3. slayt */
 .veri{grid-template-columns:544px 1fr;gap:60px;align-items:center}.veri img{width:544px}
 .veri p,.veri td{font-size:24px}.veri td{padding:14px 12px 14px 0}.veri table{margin:30px 0 34px}.veri p+p{margin-top:16px}
+/* 4. slayt */
+.gecis{display:grid;grid-template-columns:324px 1fr 324px;gap:42px;margin-top:26px}.gecis h3{font-size:24px;margin-bottom:0}.gecis p{font-size:20px}
+.dortlu{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.dortlu img{width:159px;height:150px;object-fit:cover}
+.orta{text-align:center;align-self:center;padding-top:60px}.orta svg{display:block;margin:20px auto}
 /* çubuklar */
 .cub{display:grid;grid-template-columns:max-content 1fr;gap:9px 14px;align-items:center;font-size:20px}
 .cub div{display:flex;align-items:center;gap:10px;white-space:nowrap}
@@ -92,23 +96,13 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <section><div class="konu">Özellikler ve model</div>
 <h2>Kullanılan model: MobileNetV2</h2>
 <p style="font-size:24px">MobileNetV2, bir milyondan fazla fotoğrafla eğitilmiş hazır bir modeldir. Katmanları sırayla çalışır, sonucu son katman verir.</p>
-<svg viewBox="0 0 1152 284" width="1152" height="284" font-family="Helvetica Neue,Helvetica,Arial" fill="#1d2430" style="flex:none;margin-top:28px">
-<text x="0" y="58" font-size="25" font-weight="700" fill="#1d2430">Hazır model</text>
-<path d="M172 50H282" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><text x="224" y="38" font-size="20" text-anchor="middle">görüntü</text>
-<rect x="288" y="2" width="352" height="96" rx="8" fill="#eceff3" stroke="#1d2430" stroke-width="2"/>
-<g text-anchor="middle"><text x="464" y="44" font-size="25" font-weight="700">Önceki katmanlar</text><text x="464" y="74" font-size="20">özellik çıkarır: kenar, şekil, doku</text></g>
-<path d="M642 50H708" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><rect x="714" y="2" width="222" height="96" rx="8" fill="#eceff3" stroke="#1d2430" stroke-width="2.5"/>
-<g text-anchor="middle"><text x="825" y="44" font-size="25" font-weight="700" fill="#1d2430">Son katman</text><text x="825" y="74" font-size="20">1000 sınıf</text></g>
-<path d="M938 50H1000" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><text x="1012" y="44" font-size="22">kedi, muz,</text><text x="1012" y="74" font-size="22">otobüs, ...</text>
-<path d="M464 104V178" stroke="#1d2430" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#u)"/><text x="480" y="146" font-size="20" fill="#1d2430">aynen kullanıldı</text><path d="M825 104V178" stroke="#2a6fdb" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#u)"/><text x="841" y="146" font-size="20" fill="#2a6fdb">yenisi eğitildi</text>
-<text x="0" y="240" font-size="25" font-weight="700" fill="#2a6fdb">Bu proje</text>
-<path d="M172 232H282" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><text x="224" y="220" font-size="20" text-anchor="middle">görüntü</text>
-<rect x="288" y="184" width="352" height="96" rx="8" fill="#eceff3" stroke="#1d2430" stroke-width="2"/>
-<g text-anchor="middle"><text x="464" y="226" font-size="25" font-weight="700">Önceki katmanlar</text><text x="464" y="256" font-size="20">özellik çıkarır: kenar, şekil, doku</text></g>
-<path d="M642 232H708" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><rect x="714" y="184" width="222" height="96" rx="8" fill="#eef4fd" stroke="#2a6fdb" stroke-width="2.5"/>
-<g text-anchor="middle"><text x="825" y="226" font-size="25" font-weight="700" fill="#2a6fdb">Yeni son katman</text><text x="825" y="256" font-size="20">4 sınıf</text></g>
-<path d="M938 232H1000" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><text x="1012" y="226" font-size="22">fare, saat,</text><text x="1012" y="256" font-size="22">kalem, diğer</text></svg>
-<p style="font-size:24px;margin-top:30px">Hazır modelin sınıfları arasında kurşun kalem ve akrepli kol saati yoktur. Bu yüzden son katman kendi fotoğraflarımla yeniden eğitildi. Bu yönteme <b>transfer öğrenme</b> denir.</p>
+<div class="gecis">
+<div><h3>Hazır model: 1000 sınıf</h3><p class="k">kedi, köpek, muz, otobüs ...</p><div class="dortlu"><img src="sekiller/ornek_kedi.jpg"><img src="sekiller/ornek_kopek.jpg"><img src="sekiller/ornek_muz.jpg"><img src="sekiller/ornek_otobus.jpg"></div></div>
+<div class="orta"><h3>Önceki katmanlar aynı kaldı</h3><p>Kenar, şekil ve doku gibi özellikleri çıkarır.</p>
+<svg width="300" height="30" viewBox="0 0 300 30"><path d="M0 15H288" stroke="#2a6fdb" stroke-width="5"/><path d="M280 3L300 15L280 27z" fill="#2a6fdb"/></svg>
+<h3 class="d">Son katman yeniden eğitildi</h3><p>Özelliklere bakarak sınıfı belirler.</p></div>
+<div><h3>Bu proje: 4 sınıf</h3><p class="k">fare, saat, kalem, diğer</p><div class="dortlu"><img src="../veri/fare/t1_01.jpg"><img src="../veri/saat/t4_09.jpg"><img src="../veri/kalem/t1_01.jpg"><img src="../veri/diger/t3_06.jpg"></div></div></div>
+<p style="font-size:24px;margin-top:30px">Hazır modelin sınıfları arasında kurşun kalem ve akrepli kol saati yoktur. Bu yüzden modele, kendi fotoğraflarımla bu dört sınıf öğretildi. Bu yönteme <b>transfer öğrenme</b> denir.</p>
 <div class="no">4</div></section>
 
 <section class="genis"><div class="konu">Model başarısı</div>

@@ -108,10 +108,14 @@ Yeniden başlatma ve kablo çekme denemesinin kaydı: `deney/servis_gunlugu.txt`
 
 ## Sunumdaki görseller
 
-Sunumun 2. slaytındaki parça görselleri başkalarına aittir, kırpılarak ve arka planı temizlenerek kullanılmıştır.
+Sunumun 2. slaytındaki parça görselleri ile 4. slaytındaki hayvan, muz ve otobüs fotoğrafları başkalarına aittir. Kırpılarak kullanılmış, Raspberry Pi ve ESP32 görsellerinin arka planı temizlenmiştir.
 
 | Dosya (`rapor/sekiller/`) | Sahibi | Lisans |
 |---|---|---|
 | `parca_kamera.jpg` | [SparkFun Electronics](https://www.flickr.com/photos/41898857@N04/49742466813) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | `parca_pi.png` | [Laserlicht, Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=80140657) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `parca_esp32.png` | [Adafruit](https://www.flickr.com/photos/35434449@N08/51687271808) | [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) |
+| `ornek_kedi.jpg` | [Alvesgaspar, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `ornek_kopek.jpg` | [Pleple2000, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Samojed00.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `ornek_muz.jpg` | [Krzysztof Golik, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `ornek_otobus.jpg` | [Joedamadman, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Thomas_School_Bus_Bus.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
