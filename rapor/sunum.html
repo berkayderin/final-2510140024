@@ -40,6 +40,7 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 .cub div{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .cub i{display:block;height:24px;background:#a9c4ee;border-radius:0 4px 4px 0;flex:none}.cub i.v{background:#2a6fdb}
 .buyuk{font-size:62px;font-weight:700;letter-spacing:-1.5px;line-height:1.05}
+.genis td{font-size:25px;padding-top:15px;padding-bottom:15px}.genis th{font-size:21px}
 </style>
 
 <section>
@@ -104,16 +105,14 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <div><dt>ONNX</dt><dd>Modelin farklı platformlarda çalışmasını sağlayan dosya biçimi. Boyutu 8,9 MB.</dd></div></dl>
 <div class="no">4</div></section>
 
-<section><h2>Çapraz doğrulamada 320 fotoğrafın 311'i doğru sınıflandırıldı</h2>
+<section class="genis"><h2>Çapraz doğrulamada 320 fotoğrafın 311'i doğru sınıflandırıldı</h2>
 <div class="iki" style="grid-template-columns:1.32fr 1fr;gap:50px">
 <div><table><tr><th style="border:0"></th><th colspan="4" style="text-align:right;border:0;padding-bottom:0">Tahmin edilen sınıf</th><th style="border:0"></th><th style="border:0"></th></tr>
 <tr><th>Gerçek sınıf</th><th class="s">fare</th><th class="s">saat</th><th class="s">kalem</th><th class="s">diğer</th><th class="s">Precision</th><th class="s">Recall</th></tr>
 <tr><td>fare</td><td class="s d">78</td><td class="s">0</td><td class="s">0</td><td class="s">2</td><td class="s">0,987</td><td class="s">0,975</td></tr>
 <tr><td>saat</td><td class="s">1</td><td class="s d">78</td><td class="s">0</td><td class="s">1</td><td class="s">0,940</td><td class="s">0,975</td></tr>
 <tr><td>kalem</td><td class="s">0</td><td class="s">0</td><td class="s d">80</td><td class="s">0</td><td class="s">1,000</td><td class="s">1,000</td></tr>
-<tr><td>diğer</td><td class="s">0</td><td class="s">5</td><td class="s">0</td><td class="s d">75</td><td class="s">0,962</td><td class="s">0,938</td></tr></table>
-<h3 style="margin-top:20px">Hata analizi</h3>
-<p>Dokuz hatanın beşinde siyah çanta, saat olarak sınıflandırıldı. Çanta yalnızca 1. turda kullanıldığı için, bu tur test edilirken eğitim verisinde bulunmuyordu.</p></div>
+<tr><td>diğer</td><td class="s">0</td><td class="s">5</td><td class="s">0</td><td class="s d">75</td><td class="s">0,962</td><td class="s">0,938</td></tr></table></div>
 <div><div class="buyuk">%97,2</div><p style="margin-top:6px">Çapraz doğrulamadaki genel doğruluk.</p>
 <div class="buyuk" style="margin-top:30px">79 / 80</div><p style="margin-top:6px">Pi'de çalışan modelin 4. turdaki sonucu. Bu turun ışık koşulu eğitim verisinde yoktu.</p></div></div>
 <dl><div><dt>Karışıklık matrisi</dt><dd>Gerçek ve tahmin edilen sınıfları karşılaştıran tablo. Mavi değerler doğru tahminlerdir.</dd></div>
@@ -159,17 +158,12 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 <div><dt>Histerezis</dt><dd>Açma ve kapama için farklı eşik kullanılması.</dd></div></dl>
 <div class="no">7</div></section>
 
-<section><h2>Sistem hedeflenen işlevleri yerine getiriyor</h2>
-<div class="iki" style="margin-top:10px"><div><h3>Sonuçlar</h3><ul style="margin-top:8px">
-<li>LED yalnızca fare algılandığında yanıyor, denenen diğer nesnelerde sönük kalıyor.</li>
-<li>Sınıflandırma, internet bağlantısı olmadan Pi üzerinde çalışıyor. Çapraz doğrulama doğruluğu %97,2.</li>
-<li>Program, systemd servisi olarak Pi açıldığında otomatik başlıyor.</li>
-<li>Kesilen ESP32 bağlantısı kendiliğinden yeniden kuruluyor.</li></ul></div>
-<div><h3>Sınırlılıklar</h3><ul style="margin-top:8px">
-<li>Her sınıf tek bir nesneyle eğitildiği için farklı bir fare tanınmayabilir.</li>
-<li>Eğitim verisinde bulunmayan koyu renkli nesneler fare ile karıştırılabilir.</li></ul>
-<h3 style="margin-top:26px">Geliştirme önerileri</h3><ul style="margin-top:8px">
-<li>Her sınıfa farklı marka ve renkte örnekler eklenmesi</li>
-<li>Uzun süreli çalışmadaki ısınmaya karşı soğutucu kullanılması</li></ul></div></div>
-<p class="k" style="margin-top:auto;font-size:20px;border-top:2px solid #1d2430;padding-top:14px">Kod, veri ve ölçümler: github.com/berkayderin/final-2510140024<br>Programların yazımında yapay zekâ asistanı Claude'dan yararlanılmıştır.</p>
+<section class="genis"><h2>Sistem hedeflenen işlevleri yerine getiriyor</h2>
+<table style="margin-top:14px">
+<tr><td style="width:270px"><b>Nesne tanıma</b></td><td>LED farede yanıyor, denenen diğer nesnelerde sönük kalıyor.</td></tr>
+<tr><td><b>Doğruluk</b></td><td>Çapraz doğrulamada %97,2</td></tr>
+<tr><td><b>Tepki süresi</b></td><td>Ortanca 208 ms</td></tr>
+<tr><td><b>Çevrimdışı çalışma</b></td><td>Sınıflandırma tamamen Raspberry Pi üzerinde yapılıyor.</td></tr>
+<tr><td><b>Otomatik başlatma</b></td><td>Program, systemd servisi olarak Pi açıldığında başlıyor.</td></tr>
+<tr><td><b>Yeniden bağlanma</b></td><td>Kesilen ESP32 bağlantısı kendiliğinden yeniden kuruluyor.</td></tr></table>
 <div class="no">8</div></section></html>
