@@ -35,12 +35,6 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 /* 3. slayt */
 .veri{grid-template-columns:544px 1fr;gap:60px;align-items:center}.veri img{width:544px}
 .veri p,.veri td{font-size:24px}.veri td{padding:14px 12px 14px 0}.veri table{margin:30px 0 34px}.veri p+p{margin-top:16px}
-/* 4. slayt */
-.akis{display:grid;grid-template-columns:196px 34px 1fr 34px 1fr 34px 1fr;gap:12px;align-items:center}
-.akis .ok{font-size:34px;color:#5a6472;text-align:center}
-.akis .kutu{border:2px solid #1d2430;border-radius:8px;padding:12px 15px;height:196px}
-.akis .kutu.m{border-color:#2a6fdb;background:#eef4fd}
-.akis p{font-size:20px}
 /* çubuklar */
 .cub{display:grid;grid-template-columns:max-content 1fr;gap:9px 14px;align-items:center;font-size:20px}
 .cub div{display:flex;align-items:center;gap:10px;white-space:nowrap}
@@ -97,18 +91,65 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 
 <section><div class="konu">Özellikler ve model</div>
 <h2>MobileNetV2, transfer öğrenme ile dört sınıfa uyarlandı</h2>
-<div class="akis">
-<img src="../veri/fare/t4_01.jpg" style="width:196px;height:196px;object-fit:cover">
-<div class="ok">→</div><div class="kutu"><h3>1. Ön işleme</h3><p>Görüntü 224×224 piksel boyutuna getirilir, renk değerleri normalize edilir.</p></div>
-<div class="ok">→</div><div class="kutu"><h3>2. Özellik çıkarma</h3><p>Hazır MobileNetV2 katmanları görüntüden 1280 özellik çıkarır.</p></div>
-<div class="ok">→</div><div class="kutu m"><h3>3. Sınıflandırma</h3><p>Son katman dört sınıfın olasılığını hesaplar. <b>Yalnızca bu katman eğitildi.</b></p></div></div>
-<p style="margin-top:22px">Soldaki test fotoğrafının sonucu: <b class="d">fare %98</b>, diğer %2, saat %0, kalem %0.</p>
-<div class="iki" style="margin-top:34px">
-<div><h3>Neden transfer öğrenme?</h3><p>320 fotoğraf, bir ağı sıfırdan eğitmek için yetersizdir.</p></div>
-<div><h3>Hazır model neden yeterli değil?</h3><p>Tanıdığı 1000 sınıf arasında kurşun kalem ve akrepli kol saati bulunmuyor.</p></div></div>
-<dl><div><dt>MobileNetV2</dt><dd>Mobil cihazlar için tasarlanmış, az işlem gerektiren sinir ağı.</dd></div>
-<div><dt>Transfer öğrenme</dt><dd>Bir görev için eğitilmiş modelin yeni bir göreve uyarlanması.</dd></div>
-<div><dt>ONNX</dt><dd>Modelin farklı platformlarda çalışmasını sağlayan dosya biçimi. Boyutu 8,9 MB.</dd></div></dl>
+<svg viewBox="0 36 1152 326" width="1152" height="326" font-family="Helvetica Neue,Helvetica,Arial" fill="#1d2430" style="flex:none;margin-top:14px">
+<svg x="0" y="65" width="210" height="210" viewBox="110 30 420 420"><image href="../veri/fare/t4_01.jpg" width="640" height="480"/></svg>
+<path d="M218 170H284" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/><path d="M484 170H586" stroke="#1d2430" stroke-width="2.5" marker-end="url(#u)"/>
+<rect x="296" y="75.0" width="24" height="190" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<rect x="332" y="91.0" width="24" height="158" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<rect x="368" y="106.0" width="24" height="128" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<rect x="404" y="120.0" width="24" height="100" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<rect x="440" y="132.0" width="24" height="76" rx="3" fill="#e4e8ed" stroke="#1d2430" stroke-width="2"/>
+<path d="M619 86L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 86L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 86L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 86L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 114L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 114L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 114L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 114L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 142L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 142L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 142L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 142L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 170L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 170L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 170L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 170L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 198L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 198L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 198L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 198L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 254L777 89" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 254L777 143" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 254L777 197" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<path d="M619 254L777 251" stroke="#2a6fdb" stroke-opacity=".32" stroke-width="1.5"/>
+<circle cx="610" cy="86" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="610" cy="114" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="610" cy="142" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="610" cy="170" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="610" cy="198" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="610" cy="254" r="9" fill="#fff" stroke="#1d2430" stroke-width="2"/>
+<circle cx="610" cy="220" r="1.8" fill="#1d2430"/>
+<circle cx="610" cy="226" r="1.8" fill="#1d2430"/>
+<circle cx="610" cy="232" r="1.8" fill="#1d2430"/>
+<circle cx="790" cy="89" r="13" fill="#2a6fdb" stroke="#2a6fdb" stroke-width="2.5"/>
+<text x="820" y="97" font-size="24" font-weight="700">fare</text>
+<rect x="908" y="77" width="156.8" height="24" rx="3" fill="#2a6fdb"/>
+<text x="1074.8" y="97" font-size="24" font-weight="700">%98</text>
+<circle cx="790" cy="143" r="13" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
+<text x="820" y="151" font-size="24" font-weight="400">saat</text>
+<text x="908" y="151" font-size="24" font-weight="400">%0</text>
+<circle cx="790" cy="197" r="13" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
+<text x="820" y="205" font-size="24" font-weight="400">kalem</text>
+<text x="908" y="205" font-size="24" font-weight="400">%0</text>
+<circle cx="790" cy="251" r="13" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
+<text x="820" y="259" font-size="24" font-weight="400">diğer</text>
+<rect x="908" y="239" width="3.2" height="24" rx="3" fill="#a9c4ee"/>
+<text x="921.2" y="259" font-size="24" font-weight="400">%2</text>
+<g text-anchor="middle"><text x="105" y="318" font-size="24" font-weight="700" fill="#1d2430">Görüntü</text><text x="105" y="350" font-size="20" fill="#5a6472">224×224 piksel</text><text x="380" y="318" font-size="24" font-weight="700" fill="#1d2430">MobileNetV2</text><text x="380" y="350" font-size="20" fill="#5a6472">hazır katmanlar</text><text x="610" y="318" font-size="24" font-weight="700" fill="#1d2430">1280 özellik</text><text x="610" y="350" font-size="20" fill="#5a6472">kenar, şekil, doku</text></g>
+<text x="777" y="318" font-size="24" font-weight="700" fill="#2a6fdb">Son katman</text><text x="777" y="350" font-size="20" fill="#5a6472">yalnızca bu katman eğitildi</text></svg>
+<h3 style="margin-top:52px">Neden transfer öğrenme?</h3>
+<p style="font-size:24px;max-width:1090px">Veri kümesi, bir ağı sıfırdan eğitmek için küçüktür. Transfer öğrenme sayesinde, bir milyondan fazla görüntüyle eğitilmiş hazır katmanlar bu projede yeniden kullanıldı.</p>
 <div class="no">4</div></section>
 
 <section class="genis"><div class="konu">Model başarısı</div>
