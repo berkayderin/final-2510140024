@@ -105,3 +105,13 @@ tail -f ../yz.log
 Tepki süresi ağır çekim videodan `deney/tepki_olc.py` ile hesaplanır. Video büyük olduğu için depoda değildir.
 
 Yeniden başlatma ve kablo çekme denemesinin kaydı: `deney/servis_gunlugu.txt`.
+
+## Sunumdaki görseller
+
+Sunumun 2. slaytındaki parça görselleri başkalarına aittir, kırpılarak ve arka planı temizlenerek kullanılmıştır.
+
+| Dosya (`rapor/sekiller/`) | Sahibi | Lisans |
+|---|---|---|
+| `parca_kamera.jpg` | [SparkFun Electronics](https://www.flickr.com/photos/41898857@N04/49742466813) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `parca_pi.png` | [Laserlicht, Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=80140657) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `parca_esp32.png` | [Adafruit](https://www.flickr.com/photos/35434449@N08/51687271808) | [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) |
