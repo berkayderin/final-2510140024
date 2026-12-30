@@ -61,16 +61,16 @@ def canli_sunum():
     v = v[(v[:, 0] > 7) & (v[:, 0] < 40)]
     t = v[:, 0] - 7
     fig, (a, b) = plt.subplots(2, 1, figsize=(4.9, 3.6), sharex=True, gridspec_kw={"height_ratios": [5, 1], "hspace": 0.1})
-    for y, yazi in ((0.8, "%80\nyanma sınırı"), (0.5, "%50\nsönme sınırı")):
+    for y, yazi in ((0.8, "%80\nyanma eşiği"), (0.5, "%50\nsönme eşiği")):
         a.axhline(y, color=GRI, lw=1, ls=(0, (4, 3)))
         a.text(33.4, y, yazi, va="center", fontsize=11)
     a.plot(t, v[:, 1], color=MAVI, lw=1.6)
     for x, yazi in ((4.1, "fare\ngöründü"), (21.6, "elle\nçevrildi"), (28.8, "fare\nçekildi")):
         a.text(x, 1.07, yazi, ha="center", va="bottom", fontsize=11)
-    a.set_ylim(-0.03, 1.05), a.set_yticks([0, 0.5, 1], ["%0", "%50", "%100"]), a.set_ylabel("fare olma olasılığı", fontsize=12)
+    a.set_ylim(-0.03, 1.05), a.set_yticks([0, 0.5, 1], ["%0", "%50", "%100"]), a.set_ylabel("fare olasılığı", fontsize=12)
     b.fill_between(t, 0, v[:, 2], step="post", color="#d6322f", lw=0)
-    b.set_ylim(0, 1.1), b.set_yticks([]), b.set_ylabel("LED\nyanıyor", rotation=0, ha="right", va="center", fontsize=12)
-    b.set_xlabel("geçen süre (saniye)", fontsize=12), b.set_xlim(0, 33)
+    b.set_ylim(0, 1.1), b.set_yticks([]), b.set_ylabel("LED", rotation=0, ha="right", va="center", fontsize=12)
+    b.set_xlabel("süre (s)", fontsize=12), b.set_xlim(0, 33)
     a.tick_params(labelsize=11), b.tick_params(labelsize=11)
     fig.savefig(os.path.join(CIKTI, "canli_sunum.png"), bbox_inches="tight", pad_inches=0.08, dpi=220)
 

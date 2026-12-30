@@ -32,7 +32,7 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 /* 4. slayt */
 .akis{display:grid;grid-template-columns:196px 34px 1fr 34px 1fr 34px 1fr;gap:12px;align-items:center}
 .akis .ok{font-size:34px;color:#5a6472;text-align:center}
-.akis .kutu{border:2px solid #1d2430;border-radius:8px;padding:14px 16px;height:196px}
+.akis .kutu{border:2px solid #1d2430;border-radius:8px;padding:12px 15px;height:196px}
 .akis .kutu.m{border-color:#2a6fdb;background:#eef4fd}
 .akis p{font-size:20px}
 /* çubuklar */
@@ -43,132 +43,133 @@ dt{font-size:19px;font-weight:700;line-height:1.35}dd{margin:0;font-size:19px;li
 </style>
 
 <section>
-<h1 style="margin-top:10px">Fareyi görünce LED yakan kamera</h1>
-<p style="margin-top:18px;max-width:1090px;font-size:24px">İnsan bir bilgisayar faresini görür görmez tanır. Bilgisayar için ise fotoğraf yalnızca sayılardan oluşur. Bu projede küçük bir bilgisayara dört tür nesneyi ayırt etmeyi öğrettim.</p>
+<h1 style="margin-top:10px">Kamera ile Nesne Tanıma ve LED Kontrolü</h1>
+<p style="margin-top:18px;max-width:1120px;font-size:24px">Kameradan alınan görüntü Raspberry Pi üzerinde sınıflandırılır. Hedef nesne olan bilgisayar faresi algılandığında ESP32'ye bağlı LED yanar.</p>
 <div class="dort">
 <figure style="margin:0"><img src="../veri/fare/t1_01.jpg"><div><span class="led y"></span><span><b>Fare:</b> LED yanar</span></div></figure>
-<figure style="margin:0"><img src="../veri/saat/t4_09.jpg"><div><span class="led"></span><span><b>Kol saati:</b> sönük</span></div></figure>
-<figure style="margin:0"><img src="../veri/kalem/t1_01.jpg"><div><span class="led"></span><span><b>Kalem:</b> sönük</span></div></figure>
-<figure style="margin:0"><img src="../veri/diger/t3_06.jpg"><div><span class="led"></span><span><b>Diğer eşyalar:</b> sönük</span></div></figure>
+<figure style="margin:0"><img src="../veri/saat/t4_09.jpg"><div><span class="led"></span><span><b>Kol saati:</b> LED sönük</span></div></figure>
+<figure style="margin:0"><img src="../veri/kalem/t1_01.jpg"><div><span class="led"></span><span><b>Kalem:</b> LED sönük</span></div></figure>
+<figure style="margin:0"><img src="../veri/diger/t3_06.jpg"><div><span class="led"></span><span><b>Diğer:</b> LED sönük</span></div></figure>
 </div>
-<p style="margin-top:28px;font-size:24px"><b>Hedef:</b> Görüntüyü internete göndermeden, hızlı ve doğru karar vermek.</p>
-<p class="k" style="margin-top:auto;font-size:20px">Berkay Derin, 2510140024 · İleri Gömülü Sistemler Final Projesi · F2: kamera ile görüntü sınıflandırma</p>
+<p style="margin-top:26px"><b>Problem:</b> Görüntünün uzak bir sunucuda işlenmesi internet bağlantısı gerektirir ve gecikmeyi artırır.</p>
+<p style="margin-top:8px"><b>Hedef:</b> Sınıflandırmayı doğrudan kart üzerinde, hızlı ve doğru biçimde yapmak.</p>
+<p class="k" style="margin-top:auto;font-size:20px">Berkay Derin, 2510140024 · İleri Gömülü Sistemler Final Projesi · F2: Kamera ile görüntü sınıflandırma</p>
 <div class="no">1</div></section>
 
-<section><h2>Kamera görüyor, Raspberry Pi karar veriyor, ESP32 LED'i yakıyor</h2>
+<section><h2>Raspberry Pi görüntüyü sınıflandırır, ESP32 LED'i kontrol eder</h2>
 <svg viewBox="0 0 1152 226" width="1152" height="226" font-family="Helvetica Neue,Helvetica,Arial" fill="#1d2430">
 <defs><marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2430"/></marker></defs>
-<g fill="#fff" stroke="#1d2430" stroke-width="2"><rect x="1" y="30" width="200" height="150" rx="8"/><rect x="372" y="30" width="240" height="150" rx="8" fill="#eef4fd" stroke="#2a6fdb"/><rect x="786" y="30" width="190" height="150" rx="8"/></g>
+<g fill="#fff" stroke="#1d2430" stroke-width="2"><rect x="1" y="30" width="200" height="150" rx="8"/><rect x="342" y="30" width="250" height="150" rx="8" fill="#eef4fd" stroke="#2a6fdb"/><rect x="786" y="30" width="190" height="150" rx="8"/></g>
 <circle cx="1112" cy="105" r="26" fill="#e5302c"/>
-<g stroke="#1d2430" stroke-width="2.5" fill="none"><path d="M203 105H368" marker-end="url(#u)"/><path d="M614 78H782" marker-end="url(#u)"/><path d="M784 134H618" marker-end="url(#u)" stroke-dasharray="7 5"/><path d="M978 105H1080" marker-end="url(#u)"/></g>
-<g text-anchor="middle"><g font-size="25" font-weight="700"><text x="101" y="82">Kamera</text><text x="492" y="82">Raspberry Pi 4</text><text x="881" y="82">ESP32</text></g>
-<g font-size="20"><text x="101" y="116">göz gibi:</text><text x="101" y="143">görüntüyü alır</text><text x="492" y="116">beyin gibi:</text><text x="492" y="143">tanır ve karar verir</text><text x="881" y="116">el gibi:</text><text x="881" y="143">LED'i açar, kapatır</text>
-<text x="285" y="92">görüntü</text><text x="698" y="65">"LED'i yak"</text><text x="698" y="160">"yaktım"</text><text x="1112" y="160">LED</text></g>
-<g font-size="17" fill="#5a6472"><text x="285" y="130">USB kablosu</text><text x="698" y="99" font-family="Menlo" font-size="15">$LED,1</text><text x="698" y="183" font-family="Menlo" font-size="15">$ACK,LED,1</text><text x="1028" y="92">GPIO4</text><text x="1028" y="130">330 Ω</text></g></g></svg>
-<div class="iki" style="margin-top:12px">
-<div><h3>Neden iki kart var?</h3><p>Görüntü tanımak çok hesap ister, bunu Pi yapar. ESP32 ise LED gibi parçaları sürmek için yapılmış küçük bir karttır. Yazılımı vize projemdekiyle aynı.</p></div>
-<div><h3>Kartlar nasıl konuşuyor?</h3><p>Üç kabloyla. Pi mesajı yollar, ESP32 yaptığını bildirir.</p><table style="margin-top:6px;width:auto"><tr><td>ESP32 18 → Pi pin 8</td><td>Pi'den gelen mesaj</td></tr><tr><td>ESP32 17 → Pi pin 10</td><td>Pi'ye giden yanıt</td></tr><tr><td style="padding-right:34px">ESP32 GND → Pi pin 6</td><td>ortak toprak</td></tr></table></div></div>
-<dl><div><dt>UART</dt><dd>İki kartın kabloyla mesajlaşma yolu. Hızı 115200 bit/s.</dd></div>
-<div><dt>Checksum</dt><dd>Mesajın sonundaki kontrol sayısı. Tutmazsa mesaj bozulmuştur, işlenmez.</dd></div>
-<div><dt>ACK</dt><dd>"Mesajını aldım" yanıtı. Gelmezse Pi komutu yeniden yollar.</dd></div></dl>
+<g stroke="#1d2430" stroke-width="2.5" fill="none"><path d="M203 105H338" marker-end="url(#u)"/><path d="M594 78H782" marker-end="url(#u)"/><path d="M784 134H598" marker-end="url(#u)" stroke-dasharray="7 5"/><path d="M978 105H1080" marker-end="url(#u)"/></g>
+<g text-anchor="middle"><g font-size="25" font-weight="700"><text x="101" y="86">USB kamera</text><text x="467" y="86">Raspberry Pi 4</text><text x="881" y="86">ESP32-S3</text></g>
+<g font-size="20"><text x="101" y="120">640×480 piksel</text><text x="467" y="120">sınıflandırma</text><text x="467" y="147">ve karar</text><text x="881" y="120">LED kontrolü</text><text x="881" y="147">ve onay</text>
+<text x="270" y="92">görüntü</text><text x="688" y="65">LED komutu</text><text x="688" y="160">onay</text><text x="1112" y="160">LED</text></g>
+<g font-size="17" fill="#5a6472"><text x="270" y="130">USB</text><text x="688" y="99" font-family="Menlo" font-size="15">$LED,1</text><text x="688" y="183" font-family="Menlo" font-size="15">$ACK,LED,1</text><text x="1028" y="92">GPIO4</text><text x="1028" y="130">330 Ω</text></g></g></svg>
+<div class="iki" style="margin-top:8px;grid-template-columns:1fr 1.12fr">
+<div><h3>Görev dağılımı</h3><p>Sınıflandırma yüksek işlem gücü gerektirdiği için Raspberry Pi'de çalışır. ESP32, gelen komuta göre LED'i sürer. ESP32 yazılımı vize projesinden değiştirilmeden alınmıştır.</p></div>
+<div><h3>UART bağlantısı, 115200 bit/s</h3><table><tr><th>ESP32</th><th>Raspberry Pi</th><th>Görevi</th></tr>
+<tr><td>GPIO18 (RX)</td><td>pin 8 (TXD)</td><td>LED komutu</td></tr><tr><td>GPIO17 (TX)</td><td>pin 10 (RXD)</td><td>onay mesajı</td></tr><tr><td>GND</td><td>pin 6 (GND)</td><td>ortak toprak</td></tr></table></div></div>
+<dl><div><dt>UART</dt><dd>Verinin bit bit iletildiği seri haberleşme yöntemi.</dd></div>
+<div><dt>Checksum</dt><dd>İletim hatalarını saptamak için mesaja eklenen değer. Hatalı mesajlar işlenmez.</dd></div>
+<div><dt>ACK</dt><dd>Komutun alındığını bildiren onay. 0,5 saniyede gelmezse komut yinelenir.</dd></div></dl>
 <div class="no">2</div></section>
 
-<section><h2>Bilgisayara nesneleri 320 fotoğrafla öğrettim ve sınadım</h2>
+<section><h2>320 fotoğraflık veri kümesi dört turda oluşturuldu</h2>
 <div class="iki" style="grid-template-columns:426px 1fr;gap:46px"><img src="sekiller/ornekler.png" style="width:426px">
-<div><p>4 sınıf × 4 tur × 20 fotoğraf = <b>320 fotoğraf</b>. Nesneyi her fotoğraftan önce biraz çevirdim veya kaydırdım.</p>
-<table style="margin-top:12px"><tr><th>Tur</th><th>Zemin</th><th>Işık</th><th>Ne için?</th></tr>
-<tr><td>1 ve 2</td><td>ahşap</td><td>oda ışığı</td><td>öğrenme</td></tr>
-<tr><td>3</td><td>halı</td><td>oda ışığı</td><td>öğrenme</td></tr>
-<tr><td>4</td><td>ahşap</td><td>telefon feneri</td><td class="d">sınav</td></tr></table>
-<h3 style="margin-top:20px">Neden bir turu sınava ayırdım?</h3>
-<p>Sınavda derste çözülen sorular sorulursa öğrencinin konuyu anlayıp anlamadığı belli olmaz. Bu yüzden model, 4. turu öğrenirken hiç görmedi.</p></div></div>
-<dl><div><dt>Sınıf</dt><dd>Modelin ayırdığı nesne türü: fare, saat, kalem, diğer.</dd></div>
-<div><dt>"Diğer" sınıfı</dt><dd>Bu üçü dışındaki eşyalar: çanta, kablo, telefon, kutu gibi.</dd></div>
-<div><dt>Eğitim ve test</dt><dd>Eğitim, örneklerden öğrenmek. Test, hiç görülmemiş fotoğraflarla sınav.</dd></div></dl>
+<div><p>Her turda sınıf başına 20 fotoğraf çekildi, nesnelerin konumu ve açısı değiştirildi. "Diğer" sınıfı çanta, kablo ve telefon gibi eşyaları içerir.</p>
+<table style="margin-top:12px"><tr><th>Tur</th><th>Zemin</th><th>Işık</th><th>Kullanım</th></tr>
+<tr><td>1 ve 2</td><td>ahşap</td><td>oda ışığı</td><td>eğitim</td></tr>
+<tr><td>3</td><td>halı</td><td>oda ışığı</td><td>eğitim</td></tr>
+<tr><td>4</td><td>ahşap</td><td>telefon feneri</td><td class="d">test</td></tr></table>
+<h3 style="margin-top:20px">Eğitim ve test ayrımı</h3>
+<p>Aynı turun fotoğrafları birbirine çok benzediği için rastgele ayrım, başarıyı olduğundan yüksek gösterebilir. Bu nedenle ayrım turlara göre yapıldı.</p></div></div>
+<dl><div><dt>Sınıf</dt><dd>Modelin ayırt ettiği nesne türü.</dd></div>
+<div><dt>Eğitim verisi</dt><dd>Modelin öğrenmek için kullandığı fotoğraflar.</dd></div>
+<div><dt>Test verisi</dt><dd>Başarıyı ölçmek için ayrılan, eğitimde kullanılmayan fotoğraflar.</dd></div></dl>
 <div class="no">3</div></section>
 
-<section><h2>Hazır bir modele yalnızca benim nesnelerimi öğrettim</h2>
+<section><h2>MobileNetV2, transfer öğrenme ile dört sınıfa uyarlandı</h2>
 <div class="akis">
 <img src="../veri/fare/t4_01.jpg" style="width:196px;height:196px;object-fit:cover">
-<div class="ok">→</div><div class="kutu"><h3>1. Hazırla</h3><p>Fotoğraf 224×224 noktaya küçültülür. Her noktanın rengi sayıya çevrilir.</p></div>
-<div class="ok">→</div><div class="kutu"><h3>2. Özetle</h3><p>Hazır model MobileNetV2, fotoğrafı 1280 sayıyla özetler. Buna dokunmadım.</p></div>
-<div class="ok">→</div><div class="kutu m"><h3>3. Karar ver</h3><p>Son katman her sınıfa bir olasılık verir. <b>Yalnızca burayı ben eğittim.</b></p></div></div>
-<p style="margin-top:14px">Soldaki test fotoğrafı için gerçek sonuç: <b class="d">fare %98</b>, diğer %2, saat %0, kalem %0.</p>
+<div class="ok">→</div><div class="kutu"><h3>1. Ön işleme</h3><p>Görüntü 224×224 piksel boyutuna getirilir, renk değerleri normalize edilir.</p></div>
+<div class="ok">→</div><div class="kutu"><h3>2. Özellik çıkarma</h3><p>Hazır MobileNetV2 katmanları görüntüden 1280 özellik çıkarır.</p></div>
+<div class="ok">→</div><div class="kutu m"><h3>3. Sınıflandırma</h3><p>Son katman dört sınıfın olasılığını hesaplar. <b>Yalnızca bu katman eğitildi.</b></p></div></div>
+<p style="margin-top:14px">Soldaki test fotoğrafının sonucu: <b class="d">fare %98</b>, diğer %2, saat %0, kalem %0.</p>
 <div class="iki" style="margin-top:20px">
-<div><h3>Neden sıfırdan eğitmedim?</h3><p>Hazır model bir milyondan fazla fotoğrafla eğitilmiş. Şekilleri ve dokuları ayırmayı zaten biliyor. Benim 320 fotoğrafım bunu öğretmeye yetmez.</p></div>
-<div><h3>Neden hazır hâliyle kullanmadım?</h3><p>Bildiği 1000 nesne arasında kurşun kalem ve akrepli kol saati yok. "Hiçbiri değil" de diyemiyor. "Diğer" sınıfı bunun için var.</p></div></div>
-<dl><div><dt>Model</dt><dd>Örneklere bakarak öğrenmiş hesaplama programı.</dd></div>
-<div><dt>Transfer öğrenme</dt><dd>Başka bir işte öğrenileni yeni işte kullanmak.</dd></div>
-<div><dt>ONNX</dt><dd>Modelin kaydedildiği dosya türü. Bu model 8,9 MB, Pi'de internetsiz çalışır.</dd></div></dl>
+<div><h3>Neden transfer öğrenme?</h3><p>320 fotoğraf, bir ağı sıfırdan eğitmek için yetersizdir. Bu nedenle MobileNetV2'nin bir milyondan fazla görüntüden öğrendiği özelliklerden yararlanıldı.</p></div>
+<div><h3>Hazır model neden yeterli değil?</h3><p>Tanıdığı 1000 sınıf arasında kurşun kalem ve akrepli kol saati bulunmuyor. Hedef dışı nesneler için ayrı bir sınıfı da yok.</p></div></div>
+<dl><div><dt>MobileNetV2</dt><dd>Mobil cihazlar için tasarlanmış, az işlem gerektiren sinir ağı.</dd></div>
+<div><dt>Transfer öğrenme</dt><dd>Bir görev için eğitilmiş modelin yeni bir göreve uyarlanması.</dd></div>
+<div><dt>ONNX</dt><dd>Modelin farklı platformlarda çalışmasını sağlayan dosya biçimi. Boyutu 8,9 MB.</dd></div></dl>
 <div class="no">4</div></section>
 
-<section><h2>Model, öğrenirken görmediği 320 fotoğrafın 311'ini doğru bildi</h2>
+<section><h2>Çapraz doğrulamada 320 fotoğrafın 311'i doğru sınıflandırıldı</h2>
 <div class="iki" style="grid-template-columns:1.32fr 1fr;gap:50px">
-<div><table><tr><th style="border:0"></th><th colspan="4" style="text-align:right;border:0;padding-bottom:0">Model ne dedi?</th><th style="border:0"></th><th style="border:0"></th></tr>
-<tr><th>Gerçekte ne vardı?</th><th class="s">fare</th><th class="s">saat</th><th class="s">kalem</th><th class="s">diğer</th><th class="s">Precision</th><th class="s">Recall</th></tr>
+<div><table><tr><th style="border:0"></th><th colspan="4" style="text-align:right;border:0;padding-bottom:0">Tahmin edilen sınıf</th><th style="border:0"></th><th style="border:0"></th></tr>
+<tr><th>Gerçek sınıf</th><th class="s">fare</th><th class="s">saat</th><th class="s">kalem</th><th class="s">diğer</th><th class="s">Precision</th><th class="s">Recall</th></tr>
 <tr><td>fare</td><td class="s d">78</td><td class="s">0</td><td class="s">0</td><td class="s">2</td><td class="s">0,987</td><td class="s">0,975</td></tr>
 <tr><td>saat</td><td class="s">1</td><td class="s d">78</td><td class="s">0</td><td class="s">1</td><td class="s">0,940</td><td class="s">0,975</td></tr>
 <tr><td>kalem</td><td class="s">0</td><td class="s">0</td><td class="s d">80</td><td class="s">0</td><td class="s">1,000</td><td class="s">1,000</td></tr>
 <tr><td>diğer</td><td class="s">0</td><td class="s">5</td><td class="s">0</td><td class="s d">75</td><td class="s">0,962</td><td class="s">0,938</td></tr></table>
-<h3 style="margin-top:20px">Tablo nasıl okunur?</h3>
-<p>Mavi sayılar doğru cevaplar. Son satırdaki 5 şu demek: beş fotoğrafta siyah bir çanta vardı, model "saat" dedi. Model bu çantayı öğrenirken hiç görmemişti.</p></div>
-<div><div class="buyuk">%97,2</div><p style="margin-top:6px">Her tur sırayla sınav oldu, model öteki üç turla eğitildi. Toplam 320 fotoğrafta 311 doğru.</p>
-<div class="buyuk" style="margin-top:28px">79 / 80</div><p style="margin-top:6px">Pi'de çalışan modelin 4. turdaki sonucu. Işık telefon feneriydi, model bu ışığı ilk kez gördü.</p></div></div>
-<dl><div><dt>Karışıklık matrisi</dt><dd>Modelin neyi neyle karıştırdığını gösteren bu tablo.</dd></div>
-<div><dt>Precision</dt><dd>"Fare" dediklerinin kaçı gerçekten fareydi? 79'da 78.</dd></div>
-<div><dt>Recall</dt><dd>Gerçek farelerin kaçını buldu? 80'de 78.</dd></div>
-<div><dt>Çapraz doğrulama</dt><dd>Her turun sırayla sınav olması.</dd></div></dl>
+<h3 style="margin-top:20px">Hata analizi</h3>
+<p>Dokuz hatanın beşinde siyah çanta, saat olarak sınıflandırıldı. Çanta yalnızca 1. turda kullanıldığı için, bu tur test edilirken eğitim verisinde bulunmuyordu.</p></div>
+<div><div class="buyuk">%97,2</div><p style="margin-top:6px">Çapraz doğrulamadaki genel doğruluk.</p>
+<div class="buyuk" style="margin-top:30px">79 / 80</div><p style="margin-top:6px">Pi'de çalışan modelin 4. turdaki sonucu. Bu turun ışık koşulu eğitim verisinde yoktu.</p></div></div>
+<dl><div><dt>Karışıklık matrisi</dt><dd>Gerçek ve tahmin edilen sınıfları karşılaştıran tablo. Mavi değerler doğru tahminlerdir.</dd></div>
+<div><dt>Precision</dt><dd>Bir sınıf için yapılan tahminlerin doğru olma oranı. Fare: 78/79.</dd></div>
+<div><dt>Recall</dt><dd>Bir sınıftaki örneklerin doğru bulunma oranı. Fare: 78/80.</dd></div>
+<div><dt>Çapraz doğrulama</dt><dd>Her turun sırayla test, diğer turların eğitim için kullanılması.</dd></div></dl>
 <div class="no">5</div></section>
 
-<section><h2>Fare göründükten yaklaşık 0,2 saniye sonra LED yanıyor</h2>
+<section><h2>Sistem yaklaşık 0,2 saniyede tepki veriyor</h2>
 <div class="iki" style="grid-template-columns:400px 1fr;gap:56px">
-<div><div class="buyuk">208 ms</div><p style="margin-top:6px">Farenin görünmesinden LED'in yanmasına kadar geçen süre. 10 denemenin ortancası, en uzunu 259 ms.</p>
-<h3 style="margin-top:20px">Nasıl ölçtüm?</h3><p>Telefonla ağır çekim video çektim. Farenin göründüğü an ile LED'in yandığı an arasındaki kareleri saydım.</p>
-<h3 style="margin-top:20px">Süre en çok nereye gidiyor?</h3><p>Emin olmak için art arda 3 görüntü beklemeye.</p></div>
-<div><h3>Pi'nin daha çok çekirdeği çalışınca tanıma hızlanıyor</h3>
+<div><div class="buyuk">208 ms</div><p style="margin-top:6px">Farenin görünmesinden LED'in yanmasına kadar geçen süre. 10 ölçümün ortancasıdır, en uzun ölçüm 259 ms.</p>
+<h3 style="margin-top:22px">Ölçüm yöntemi</h3><p>Ağır çekim videoda, farenin göründüğü kare ile LED'in yandığı kare arasındaki süre hesaplandı.</p>
+<h3 style="margin-top:22px">En büyük bileşen</h3><p>Karar için art arda üç karenin beklenmesi, yaklaşık 150 ms.</p></div>
+<div><h3>İş parçacığı sayısına göre sınıflandırma süresi</h3>
 <div class="cub" style="margin-top:8px"><span>1 iş parçacığı</span><div><i style="width:354px"></i>117,9 ms <span class="k">p95 118,3</span></div>
 <span>2 iş parçacığı</span><div><i style="width:205px"></i>68,2 ms <span class="k">p95 68,5</span></div>
 <span><b>4 iş parçacığı</b></span><div><i class="v" style="width:150px"></i><b>50,1 ms</b> <span class="k">p95 50,4</span></div></div>
-<h3 style="margin-top:26px">Fotoğraf küçülünce hızlanıyor, ama bir hata daha yapıyor</h3>
-<div class="cub" style="margin-top:8px"><span><b>224×224</b></span><div><i class="v" style="width:150px"></i><b>50,1 ms</b> <span class="k">80 fotoğrafta 79 doğru</span></div>
-<span>192×192</span><div><i style="width:109px"></i>36,2 ms <span class="k">79 doğru</span></div>
-<span>160×160</span><div><i style="width:78px"></i>26,0 ms <span class="k">78 doğru</span></div>
-<span>128×128</span><div><i style="width:49px"></i>16,3 ms <span class="k">78 doğru</span></div></div>
-<p style="margin-top:14px;font-size:20px">Koyu mavi: kullandığım ayar. Model 224×224 ile eğitildiği için bu boyutta kaldım.</p></div></div>
-<dl><div><dt>ms (milisaniye)</dt><dd>Saniyenin binde biri.</dd></div>
-<div><dt>Ortanca</dt><dd>Ölçümler sıraya dizilince ortada kalan değer.</dd></div>
-<div><dt>p95</dt><dd>Ölçümlerin %95'i bu süreyi geçmez.</dd></div>
-<div><dt>İş parçacığı</dt><dd>İşin aynı anda çalışan parçası. Pi'de 4 çekirdek var.</dd></div></dl>
+<h3 style="margin-top:26px">Görüntü boyutuna göre süre ve doğruluk ödünleşimi</h3>
+<div class="cub" style="margin-top:8px"><span><b>224×224</b></span><div><i class="v" style="width:150px"></i><b>50,1 ms</b> <span class="k">79/80 doğru</span></div>
+<span>192×192</span><div><i style="width:109px"></i>36,2 ms <span class="k">79/80 doğru</span></div>
+<span>160×160</span><div><i style="width:78px"></i>26,0 ms <span class="k">78/80 doğru</span></div>
+<span>128×128</span><div><i style="width:49px"></i>16,3 ms <span class="k">78/80 doğru</span></div></div>
+<p style="margin-top:14px;font-size:20px">Koyu mavi çubuklar kullanılan ayarı gösterir. Model 224×224 ile eğitildiği için bu boyut korundu.</p></div></div>
+<dl><div><dt>Ortanca</dt><dd>Sıralanmış ölçümlerin ortasındaki değer.</dd></div>
+<div><dt>p95</dt><dd>Ölçümlerin %95'inin aşmadığı değer.</dd></div>
+<div><dt>İş parçacığı</dt><dd>Bir programın eş zamanlı yürütülebilen bölümü.</dd></div>
+<div><dt>Ödünleşim</dt><dd>Bir ölçütü iyileştirirken diğerinden ödün verme.</dd></div></dl>
 <div class="no">6</div></section>
 
-<section><h2>En çok uğraştıran sorun LED'in gereksiz yanıp sönmesiydi</h2>
+<section><h2>LED'in gereksiz yanıp sönmesi çift eşik kullanılarak azaltıldı</h2>
 <div class="iki" style="grid-template-columns:1fr 560px;gap:44px">
-<div><h3>Sorun</h3><p>Model saniyede yaklaşık 13 kez "bu fare mi?" diye bakıyor. Olasılık sınırın çevresinde oynayınca, fare hâlâ oradayken LED 26 saniyede 8 kez yanıp söndü.</p>
-<h3 style="margin-top:16px">Çözüm: iki ayrı sınır</h3>
-<ul><li><b>Yanması için</b> art arda 3 görüntüde en az %80.</li><li><b>Sönmesi için</b> art arda 8 görüntüde %50'nin altı.</li><li>Arada kalırsa LED olduğu gibi kalır.</li></ul>
-<p>Yeni kuralla LED 18 saniye kesintisiz yandı. Fareyi elimde çevirirken bir kez söndü.</p></div>
+<div><h3>Sorun</h3><p>Tek eşik kullanılan ilk sürümde, fare görüntüdeyken LED 26 saniyede 8 kez yanıp söndü.</p>
+<h3 style="margin-top:9px">Çözüm</h3>
+<ul><li><b>Yanma:</b> art arda 3 karede olasılık en az %80</li><li><b>Sönme:</b> art arda 8 karede olasılık %50'nin altında</li><li>Diğer durumlarda LED'in durumu değişmez.</li></ul>
+<h3 style="margin-top:9px">Sonuç</h3><p>LED 18 saniye kesintisiz yandı, yalnızca fare elle çevrilirken bir kez söndü.</p></div>
 <div><img src="sekiller/canli_sunum.png" style="width:560px"></div></div>
-<h3 style="margin-top:12px">Çözdüğüm diğer sorunlar</h3>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px"><p style="font-size:20px"><b>Telefonu fare sandı.</b> Telefonu "diğer" sınıfına ekledim.</p>
-<p style="font-size:20px"><b>Çevrilen fareyi tanıyamadı.</b> Döndürülmüş fotoğraflarla da eğittim.</p>
-<p style="font-size:20px"><b>ESP32'nin kablosu çıktı.</b> Pi 2 saniyede anlıyor, takılınca yeniden bağlanıyor.</p></div>
-<dl><div><dt>Eşik</dt><dd>Karar vermek için geçilmesi gereken sınır.</dd></div>
-<div><dt>Histerezis</dt><dd>Açma ve kapama sınırının ayrı olması. Termostat da böyle çalışır.</dd></div></dl>
+<h3 style="margin-top:8px">Karşılaşılan diğer sorunlar</h3>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px"><p style="font-size:20px"><b>Telefonun fare sanılması</b><br>Telefon, "diğer" sınıfına eklendi.</p>
+<p style="font-size:20px"><b>Döndürülen farenin tanınmaması</b><br>Döndürülmüş görüntülerle eğitildi.</p>
+<p style="font-size:20px"><b>ESP32 bağlantısının kesilmesi</b><br>Otomatik yeniden bağlanma eklendi.</p></div>
+<dl><div><dt>Kare</dt><dd>Kameradan alınan tek bir görüntü. Saniyede yaklaşık 13 kare işlenir.</dd></div>
+<div><dt>Eşik</dt><dd>Kararın değişmesi için gereken olasılık sınırı.</dd></div>
+<div><dt>Histerezis</dt><dd>Açma ve kapama için farklı eşik kullanılması.</dd></div></dl>
 <div class="no">7</div></section>
 
-<section><h2>Sistem fişe takılınca kendiliğinden çalışıyor</h2>
-<div class="iki"><div><h3>Neleri yapıyor?</h3><ul style="margin-top:8px">
-<li>Fareyi görünce LED'i yakıyor. Saat, kalem ve denediğim diğer eşyalarda yakmıyor.</li>
-<li>320 fotoğrafın 311'ini doğru biliyor (%97,2).</li>
-<li>Yaklaşık 0,2 saniyede tepki veriyor.</li>
-<li>Pi yeniden başlayınca veya ESP32'nin kablosu çıkıp takılınca kendisi devam ediyor.</li></ul></div>
-<div><h3>Neleri yapamıyor?</h3><ul style="margin-top:8px">
-<li>Yalnızca benim faremi, saatimi ve kalemimi öğrendi. Başka bir fareyi tanımayabilir.</li>
-<li>Hiç görmediği koyu renkli bir eşyayı fare sanabilir.</li></ul>
-<h3 style="margin-top:22px">Devam etsem ne yapardım?</h3><ul style="margin-top:8px">
-<li>Her sınıfa farklı marka ve renkte örnekler eklerdim.</li>
-<li>Pi uzun çalışınca ısınıp yavaşladığı için soğutucu takardım.</li></ul></div></div>
-<p class="k" style="margin-top:auto;font-size:20px">Kod, fotoğraflar ve ölçümler: github.com/berkayderin/final-2510140024<br>Programların yazılmasında yapay zekâ asistanı Claude kullanıldı.</p>
-<dl style="margin-top:20px"><div><dt>Servis (systemd)</dt><dd>Pi açılınca programı kendiliğinden başlatan, hata verip kapanırsa yeniden açan düzen.</dd></div>
-<div><dt>Gömülü sistem</dt><dd>Belirli bir işi yapmak için bir cihazın içine yerleştirilen küçük bilgisayar.</dd></div></dl>
+<section><h2>Sistem hedeflenen işlevleri yerine getiriyor</h2>
+<div class="iki" style="margin-top:10px"><div><h3>Sonuçlar</h3><ul style="margin-top:8px">
+<li>LED yalnızca fare algılandığında yanıyor, denenen diğer nesnelerde sönük kalıyor.</li>
+<li>Sınıflandırma, internet bağlantısı olmadan Pi üzerinde çalışıyor. Çapraz doğrulama doğruluğu %97,2.</li>
+<li>Program, systemd servisi olarak Pi açıldığında otomatik başlıyor.</li>
+<li>Kesilen ESP32 bağlantısı kendiliğinden yeniden kuruluyor.</li></ul></div>
+<div><h3>Sınırlılıklar</h3><ul style="margin-top:8px">
+<li>Her sınıf tek bir nesneyle eğitildiği için farklı bir fare tanınmayabilir.</li>
+<li>Eğitim verisinde bulunmayan koyu renkli nesneler fare ile karıştırılabilir.</li></ul>
+<h3 style="margin-top:26px">Geliştirme önerileri</h3><ul style="margin-top:8px">
+<li>Her sınıfa farklı marka ve renkte örnekler eklenmesi</li>
+<li>Uzun süreli çalışmadaki ısınmaya karşı soğutucu kullanılması</li></ul></div></div>
+<p class="k" style="margin-top:auto;font-size:20px;border-top:2px solid #1d2430;padding-top:14px">Kod, veri ve ölçümler: github.com/berkayderin/final-2510140024<br>Programların yazımında yapay zekâ asistanı Claude'dan yararlanılmıştır.</p>
 <div class="no">8</div></section></html>
