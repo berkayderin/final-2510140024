@@ -1,7 +1,7 @@
 """
 Canlı sistem: kamera -> MobileNetV2 -> karar -> ESP32'deki LED.
 
-Karar kuralı (titremeye karşı iki eşik, histerezis):
+Karar kuralı (LED gereksiz yere yanıp sönmesin diye iki eşik, histerezis):
   yanma  : hedefin olasılığı art arda 3 karede en az 0,80
   sönme  : hedefin olasılığı art arda 8 karede (yaklaşık 0,6 s) 0,50'nin altında
 Olasılık iki eşiğin arasında gezinirken LED son durumunu korur.

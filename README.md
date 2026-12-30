@@ -84,7 +84,7 @@ Karışıklık matrisleri ve sınıf başına precision/recall: `deney/basari.tx
 python cikarim.py --yayin
 ```
 
-Fare art arda 3 karede en az 0,80 olasılıkla görülünce LED yanar. Olasılık art arda 8 karede 0,50'nin altında kalınca söner. İki ayrı eşik, LED'in titremesini önler. `--yayin` verilirse görüntü ve sonuç `http://rpi.local:8080` adresinde izlenir.
+Fare art arda 3 karede en az 0,80 olasılıkla görülünce LED yanar. Olasılık art arda 8 karede 0,50'nin altında kalınca söner. İki ayrı eşik, LED'in gereksiz yere yanıp sönmesini önler. `--yayin` verilirse görüntü ve sonuç `http://rpi.local:8080` adresinde izlenir.
 
 ## Ölçüm ve servis (Raspberry Pi)
 
